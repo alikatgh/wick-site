@@ -29,17 +29,17 @@ Claude Code、Codex、Cursor、Gemini に次の URL をそのまま渡せます�
 ゼロ依存 Node CLI（[`alikatgh/lantern/tools/famemu-cli/famemu.mjs`](https://github.com/alikatgh/lantern/tree/main/tools/famemu-cli)）でローカル完結ビルド＆公開が可能です：
 
 ```bash
-# 1. 3DS クラスのマルチファイル Wick 0.7 プロジェクトを生成（CLAUDE.md / SKILL.md 同梱）
+# 1. Scaffold a 3DS-class multi-file Wick 0.7 project (includes CLAUDE.md + SKILL.md)
 famemu init my-quest --template 3ds-zelda
 cd my-quest
 
-# 2. 構文・静的型・マルチファイル import を検証
+# 2. Verify syntax, static types, and multi-file imports
 famemu check
 
-# 3. CRC-32 検証済みの LANTPKG1 カートリッジ（.lant）をビルド
+# 3. Build a CRC-32 verified LANTPKG1 cartridge (.lant)
 famemu build -o my-quest.lant
 
-# 4. Steam 準拠カバー画像＆スクリーンショット付きで play.famemu.aulenor.com に公開
+# 4. Publish to play.famemu.aulenor.com with Steamworks cover + screenshots
 export FAMEMU_API_KEY="fmk_live_..."
 famemu publish my-quest.lant \
   --title "My Quest" \
