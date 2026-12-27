@@ -1,5 +1,6 @@
 # The wick blog
 
+- [Wick 0.7 & Lantern 1.2: 3DS-Class Worlds, Agentic Studios, and Steam-Grade Publishing](2026-12-27-wick-0.7-agentic-3ds.md) — 27 December 2026
 - [Grounded sprites and frame telemetry in Lantern](2026-10-17-agentic-2d-primitives.md) — 17 October 2026
 - [Human scale and mouse input in painted 2D scenes](2026-10-16-nyurgun-playable-world.md) — 16 October 2026
 - [Nyurgun 0.4.16: a clearer menu, journey book and duel](2026-10-15-nyurgun-menu-and-duel.md) — 15 October 2026
@@ -19,6 +20,7 @@ that history.
 
 | Date | Title |
 |---|---|
+| 2026-12-27 | [Wick 0.7 & Lantern 1.2: 3DS-Class Worlds, Agentic Studios, and Steam-Grade Publishing](2026-12-27-wick-0.7-agentic-3ds.md) |
 | 2026-10-17 | [Grounded sprites and frame telemetry in Lantern](2026-10-17-agentic-2d-primitives.md) |
 | 2026-10-06 | [Wick 0.3: bits you can build with](2026-10-06-release-0.3.md) |
 | 2026-07-14 | [wick 0.2 — Release notes](2026-07-14-release-0.2.md) |
@@ -31,6 +33,8 @@ that history.
 ## Also read
 
 - [Language overview](../index.md)
+- [Agentic-First Wick 0.7 Guide](../agentic.md)
+- [Full Changelog (0.2 → 0.7)](../changelog.md)
 - [Feature ledger / limits](../limits.md)
 - Engine [CHANGELOG](https://github.com/alikatgh/lantern/blob/main/CHANGELOG.md)
 - Engine [WICK.md](https://github.com/alikatgh/lantern/blob/main/docs/WICK.md) (in-repo source of truth)

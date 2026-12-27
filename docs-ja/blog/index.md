@@ -1,5 +1,6 @@
 # Wick ブログ { #the-wick-blog }
 
+- [Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界、エージェント統合スタジオ、Steam 準拠の公開基盤](2026-12-27-wick-0.7-agentic-3ds.md) — 2026 年 12 月 27 日
 - [Lanternの接地スプライトとフレームテレメトリ](2026-10-17-agentic-2d-primitives.md) — 2026 年 10 月 17 日
 - [絵画調の2Dシーンで人物に合う縮尺とマウス入力を扱う](2026-10-16-nyurgun-playable-world.md) — 2026 年 10 月 16 日
 - [Nyurgun 0.4.16：メニュー、旅の手帳、決闘を読み取りやすく](2026-10-15-nyurgun-menu-and-duel.md) — 2026 年 10 月 15 日
@@ -19,6 +20,7 @@ Wick は、実際のゲームで機能が必要になったときだけ成長し
 
 | 日付 | タイトル |
 |---|---|
+| 2026-12-27 | [Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界、エージェント統合スタジオ、Steam 準拠の公開基盤](2026-12-27-wick-0.7-agentic-3ds.md) |
 | 2026-10-17 | [Lanternの接地スプライトとフレームテレメトリ](2026-10-17-agentic-2d-primitives.md) |
 | 2026-10-06 | [Wick 0.3: ビットを使って作る](2026-10-06-release-0.3.md) |
 | 2026-07-14 | [Wick 0.2 — リリースノート](2026-07-14-release-0.2.md) |
@@ -31,6 +33,8 @@ Wick は、実際のゲームで機能が必要になったときだけ成長し
 ## あわせて読む { #also-read }
 
 - [言語の概要](../index.md)
+- [エージェントファーストの Wick 0.7 ガイド](../agentic.md)
+- [完全な変更履歴（0.2 → 0.7）](../changelog.md)
 - [機能台帳と制限](../limits.md)
 - エンジンの[変更履歴](https://github.com/alikatgh/lantern/blob/main/CHANGELOG.md)
 - エンジンの [WICK.md](https://github.com/alikatgh/lantern/blob/main/docs/WICK.md)（リポジトリ内の正本）
