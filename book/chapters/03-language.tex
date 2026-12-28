@@ -1,6 +1,6 @@
 \chapter{The Language}
 
-This is the reference chapter. It describes wick v0.3 completely and
+This is the reference chapter. It describes wick v0.7 completely and
 precisely: how source text is turned into tokens, what types exist, how
 variables are scoped, how expressions are formed and in what order they bind,
 what statements there are, how control flows, and how functions are declared
@@ -30,7 +30,7 @@ be used as identifiers:
 \begin{quote}
 \ttfamily let\quad fn\quad if\quad elif\quad else\quad while\quad for\quad
 in\quad break\quad continue\quad return\quad true\quad false\quad nil\quad
-and\quad or\quad not\quad record
+and\quad or\quad not\quad record\quad import
 \end{quote}
 
 \noindent
@@ -62,7 +62,8 @@ let c = "she said \"hi\""
 
 \paragraph{Operators and punctuation.} The lexer recognises the following
 multi-character tokens, greedily: `..` (range), `??` (nil-coalesce), `==`,
-`!=`, `<=`, `>=`. The single-character tokens are the arithmetic and
+`!=`, `<=`, `>=`, and the compound assignment operators `+=`, `-=`, `*=`,
+`/=`. The single-character tokens are the arithmetic and
 comparison operators `+ - * / % < >`, the assignment `=`, the optional marker
 `?`, the member dot `.`, and the grouping and separator characters
 \texttt{( ) [ ] \{ \} , :}. Any other character is a lexical error,
@@ -89,7 +90,7 @@ scalar, container, optional, and named record types.
 \end{center}
 
 The element type of a `list` or `map` may be `num`, `bool`, `str`,
-or a declared flat record type. There are no nested containers in v0.3: `list<list<num>>`
+or a declared flat record type. There are no nested containers in v0.7: `list<list<num>>`
 and `map<list<str>>` do not exist, and attempting one produces
 \texttt{container elements must be scalar or record types}. Chapter~5 gives the
 index-arithmetic workaround.
@@ -174,12 +175,34 @@ let n = 3        // ERROR: 'n' already declared in this scope
 The error for the last line is \texttt{'n' already declared}. To change an
 existing variable you assign to it; you do not re-`let` it.
 
-\paragraph{Assignment.} Assignment uses a single `=` and requires the name to
-have been declared. Reading an undeclared name reports
+\paragraph{Assignment.} Assignment uses `=` --- or the compound operators
+`+=`, `-=`, `*=`, and `/=` on numeric variables, list/map slots, and record
+fields --- and requires the target name to have been declared. Reading an
+undeclared name reports
 \texttt{unknown variable 'x' (declare it with let)}; assigning to one reports
 \texttt{unknown variable 'x' --- wick has no implicit globals; use let}. The
 assigned value must have a type compatible with the variable (see the
 compatibility rules below).
+
+\begin{lstlisting}[language=wick]
+stamina -= 0.35
+enemy.x += enemy.vx * dt
+enemy.vx *= 0.88
+\end{lstlisting}
+
+\paragraph{Multi-file imports.} Larger games may split helpers, enemy AI, or
+audio sequencers into separate `.wick` files inside the same folder or
+`.lant` cartridge and load them at the top of `main.wick` with `import`:
+
+\begin{lstlisting}[language=wick]
+import "world.wick"
+import "enemies.wick"
+\end{lstlisting}
+
+\noindent
+Imports are resolved deterministically at compile time (up to 16 nesting
+levels, with cycle detection), preserving the single-pass declare-before-use
+model across the whole cartridge.
 
 \section{Expressions and precedence}
 
@@ -318,7 +341,7 @@ while i < 4 {
 `i` over the half-open range \texttt{[a, b)} --- from `a` up to but not
 including `b`. Both bounds are `num` expressions, evaluated once. The loop
 variable is a fresh local, scoped to the loop body, of type `num`. This is the
-only iteration form in v0.3: there is no `for x in list`. To walk a list you
+only iteration form in v0.7: there is no `for x in list`. To walk a list you
 iterate its indices:
 
 \begin{lstlisting}[language=wick]
@@ -340,7 +363,7 @@ any loop are errors: \texttt{break outside a loop},
 \section{Functions}
 
 A function is declared with `fn`, at the top level only --- functions do not
-nest, and there are no closures or first-class function values in v0.3.
+nest, and there are no closures or first-class function values in v0.7.
 Attempting a nested `fn` reports \texttt{fn declarations can't nest}.
 
 \begin{lstlisting}[language=wick]
@@ -385,7 +408,7 @@ for instance, \texttt{f() argument 3: expected num, got str}, naming the
 function and the argument position. This applies equally to your own functions
 and to engine calls, which are registered with typed signatures (Chapter~6).
 
-\paragraph{Return-path coverage.} v0.3 does not yet verify that every path
+\paragraph{Return-path coverage.} v0.7 does not yet verify that every path
 through a non-void function returns a value. If control falls off the end of a
 function that declares a return type, the call yields `nil` --- do not rely on
 this. It is listed among the limits in Chapter~8, and the discipline is

@@ -54,8 +54,11 @@ boundary (Chapter~7).
 \noindent
 `lt.W` and `lt.H` are numeric constants, not calls --- they resolve at compile
 time to 400 and 240 --- so `lt.W / 2` is a constant expression you can use
-freely for layout. The screen is always 400 by 240; the engine scales the
-presented image to the window.
+freely for layout. Logical HUD coordinates are always 400 by 240; in classic
+mode the engine rasterises at 400$\times$240, while in Lantern 1.2 3DS GPU
+mode (Chapter~10) the WebGL2 renderer automatically upgrades the framebuffer
+to 1200$\times$720 (3$\times$ internal resolution) while preserving the same
+400$\times$240 logical HUD grid.
 
 \section{The 3D scene}
 
@@ -179,7 +182,11 @@ one-shot action. The recognised input names are:
 Keyboard and gamepad are merged onto these names: the pad's d-pad and stick map
 to the directions, and its face buttons map A to `z`, B to `x`, Y to `c`, and
 Start to `return`. So a game written against `lt.key("z")` works with either
-input with no extra code.
+input with no extra code. Lantern 1.2 also exposes unified pointer and touch
+coordinates in logical 400$\times$240 space (`lt.touch_down()`,
+`lt.touch_pressed()`, `lt.touch_x()`, `lt.touch_y()`, `lt.pointer_x()`,
+`lt.pointer_y()`, `lt.pointer_inside()`), so desktop mice and mobile touch
+screens share one code path.
 
 The one call in this table that returns an optional is `lt.load_save`, and it
 is no accident that the chapter which motivates the whole language turns on

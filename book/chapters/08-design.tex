@@ -3,7 +3,7 @@
 A language is a set of decisions, and decisions have costs as well as
 benefits. This chapter argues for wick's decisions honestly: it puts the wick
 and Lua builds of the same real game side by side, it says plainly where Lua
-still reads better, and it explains the roadmap philosophy that makes v0.3's
+still reads better, and it explains the roadmap philosophy that makes v0.7's
 omissions deliberate rather than embarrassing.
 
 \section{The same game, twice}
@@ -52,6 +52,14 @@ Wick 0.3 follows the same rule. The processor-building project needs masks,
 shifts, register wrapping, and readable bus values. Bit Lab exercises those
 operations directly; Chapter 9 documents the result. The new functions use
 the existing typed-native mechanism without changing expression precedence.
+
+Wick 0.4 through 0.7 extended the same discipline to painted 2D and 3DS-class
+3D adventures. Shipping \emph{Nyurgun} and \emph{Vale of Embers} proved the
+need for grounded sprites, mouse and touch coordinates, compound assignment
+(`+=`, `-=`, `*=`, `/=`), 3D math built-ins (`atan2`, `dist3`, `smoothstep`,
+`wrap_angle`, `clamp`, `lerp`), and multi-file `import` inside `.lant`
+cartridges. Chapters 10 and 11 cover the resulting 3DS GPU, physics, audio,
+and agentic publishing workflow.
 
 \subsection{Multiple returns}
 
@@ -106,22 +114,21 @@ figure of speech: the deterministic screenshot tests of Chapter~6 hold the
 wick and Lua builds to the same pixels. wick changed the language, not the
 engine and not the workflow.
 
-\section{The v0.3 limits}
+\section{The v0.7 limits}
 
 wick is deliberately small --- Lua-1.0 small. Every omission below is a known
 gap with a workaround today and a place on the roadmap, not a surprise waiting
-to be discovered. The bar for v0.3 was fixed and narrow: run real lantern
-games, kill the Lua bug classes, and stay around two thousand lines.
+to be discovered. Even as v0.7 powers full 3DS-class 3D adventures, the core
+language remains compact and readable.
 
 \begin{center}
 \begin{tabular}{@{}p{0.42\linewidth}p{0.50\linewidth}@{}}
 \toprule
-\textbf{Not in v0.3} & \textbf{Workaround today} \\
+\textbf{Not in v0.7} & \textbf{Workaround today} \\
 \midrule
 Closures, nested and first-class functions & top-level \texttt{fn} plus module globals \\
-Multiple return values & two functions, or out-of-band state \\
+Multiple return values & two functions, or a small \texttt{record} \\
 Nested containers (\texttt{list<list<num>>}) & index arithmetic on a flat list \\
-Modules / imports (one \texttt{main.wick}) & it is a game script, not an app platform --- yet \\
 \texttt{for x in list} iteration & \texttt{for i in 0..len(xs)} \\
 String indexing / slicing / methods & \texttt{len}, \texttt{+}, \texttt{str()} cover the HUD cases \\
 Exhaustive return-path checking & a typed function that falls off the end returns \texttt{nil} --- don't \\

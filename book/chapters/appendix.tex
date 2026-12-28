@@ -1,6 +1,6 @@
 \chapter{Grammar}
 
-The following EBNF describes wick v0.3, derived from the syntax reference and
+The following EBNF describes wick v0.7, derived from the syntax reference and
 the reference compiler's front end. Terminals are quoted; \texttt{\{\ \}}
 means zero or more repetitions, \texttt{[\ ]} means optional, and \texttt{|}
 separates alternatives. Comments and whitespace are handled by the lexer and
@@ -9,7 +9,8 @@ down to `postfix` (tightest), matches the table in Chapter~3.
 
 \begin{lstlisting}[basicstyle=\ttfamily\small,keywordstyle={}]
 program        = { toplevel } ;
-toplevel       = recordDecl | fnDecl | statement ;
+toplevel       = importStmt | recordDecl | fnDecl | statement ;
+importStmt     = "import" string ;
 recordDecl     = "record" ident "{" field { "," field } "}" ;
 field          = ident ":" scalar ;
 
@@ -21,7 +22,7 @@ block          = "{" { statement } "}" ;
 statement      = letStmt | assign | callStmt | ifStmt | whileStmt
                | forStmt | "break" | "continue" | returnStmt ;
 letStmt        = "let" ident [ ":" type ] "=" expr ;
-assign         = lvalue "=" expr ;
+assign         = lvalue ( "=" | "+=" | "-=" | "*=" | "/=" ) expr ;
 lvalue         = ident [ "[" expr "]" ] [ "." ident ] ;
 callStmt       = call ;
 ifStmt         = "if" expr block { "elif" expr block } [ "else" block ] ;
@@ -165,7 +166,7 @@ A narrowing pattern mixed with \texttt{and}/\texttt{or}. Add parentheses. \\
 A loop-control statement with no enclosing loop. \\
 \addlinespace
 \texttt{fn declarations can't nest} &
-An \texttt{fn} inside another \texttt{fn}. Top level only (v0.3). \\
+An \texttt{fn} inside another \texttt{fn}. Top level only (v0.7). \\
 \addlinespace
 \texttt{return outside a function} &
 A \texttt{return} at top level. \\
@@ -233,11 +234,17 @@ Always available, with no namespace. The generic built-ins (`len`, `str`,
 \texttt{pop(xs: list<T>): T?} & remove and return last; \texttt{nil} when empty \\
 \midrule
 \texttt{floor(x: num): num} \enskip \texttt{ceil(x: num): num} & \\
+\texttt{round(x: num): num} \enskip \texttt{sign(x: num): num} & nearest integer; $-1$, 0, or 1 \\
 \texttt{abs(x: num): num} \enskip \texttt{sqrt(x: num): num} & \\
+\texttt{pow(a: num, b: num): num} & exponentiation \\
 \texttt{min(a: num, b: num): num} \enskip \texttt{max(a, b): num} & \\
-\texttt{sin(x: num): num} \enskip \texttt{cos(x: num): num} & radians \\
-\texttt{atan(y: num, x: num): num} & two-argument arctangent \\
-\texttt{pi} & constant, 3.14159\ldots \\
+\texttt{clamp(v, lo, hi): num} \enskip \texttt{lerp(a, b, t): num} & range clamp and linear blend \\
+\texttt{smoothstep(e0, e1, x): num} & smooth Hermite interpolation \\
+\texttt{sin(x: num)} \enskip \texttt{cos(x: num)} \enskip \texttt{tan(x: num)} & radians \\
+\texttt{atan(y, x)} \enskip \texttt{atan2(y, x)} & two-argument arctangent \\
+\texttt{dist(x0,y0, x1,y1)} \enskip \texttt{dist3(x0,y0,z0, x1,y1,z1)} & 2D and 3D Euclidean distance \\
+\texttt{wrap\_angle(rad: num): num} & wrap radians to [-pi, pi] \\
+\texttt{pi} \enskip \texttt{tau} & 3.14159\ldots{} and 6.28318\ldots \\
 \midrule
 \texttt{rand(): num} & uniform \texttt{[0, 1)}; same sequence everywhere \\
 \texttt{srand(seed: num)} & reseed for replayable runs \\
@@ -297,6 +304,35 @@ Always available, with no namespace. The generic built-ins (`len`, `str`,
 \texttt{lt.gamepad(): bool} \enskip \texttt{lt.rumble(low, high, ms)} & \\
 \texttt{lt.save(name: str, data: str): bool} & binary-safe \\
 \texttt{lt.load\_save(name: str): str?} & optional; \texttt{nil} when unreadable \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{3DS GPU, rigs, physics, synth (Lantern 1.2)}} \\
+\texttt{lt.sky(r0,g0,b0, r1,g1,b1)} & sky gradient \\
+\texttt{lt.camera\_oblique(ex,ey,ez,} \texttt{tx,ty,tz, fov, skew)} & 3DS oblique tilt camera \\
+\texttt{lt.hemi\_light(dx,dy,dz,} \texttt{sr,sg,sb, gr,gg,gb)} & sun key + cool bounce fill \\
+\texttt{lt.toon(steps, rim, spec)} & PICA200 toon + Fresnel rim \\
+\texttt{lt.shadows(enabled: bool)} & 1024$\times$1024 PCF soft shadows \\
+\texttt{lt.bloom(strength, vignette)} & ACES filmic grading + bloom \\
+\texttt{lt.load\_img(path: str): num} & image + auto normal map (\texttt{-1} absent) \\
+\texttt{lt.gen\_texture(style, seed,} \texttt{r, g, b): num} & procedural 256$\times$256 fallback \\
+\texttt{lt.terrain(segs, amp, freq, seed)} & subdivided heightfield mesh \\
+\texttt{lt.terrain\_splat(m, t0,t1,t2,t3,} \texttt{seed)} & 4-channel terrain splatting \\
+\texttt{lt.water(x,y,z, w,d, time)} & animated caustic water \\
+\texttt{lt.prop(kind: num): num} & sculpted 3DS props (0--15) \\
+\texttt{lt.draw\_fx(m, x,y,z, \ldots,} \texttt{ao, wind, glow)} & draw with AO, wind, glow \\
+\texttt{lt.draw\_char(kind, x,y,z, yaw,} \texttt{walk, spd, swing, dash, upg, fl)} & articulated hero/boss rig \\
+\texttt{lt.arc3d(x,y,z, r0,r1, a0,a1,} \texttt{r,g,b, a)} & additive 3D slash arc \\
+\texttt{lt.phys\_clear()} \enskip \texttt{lt.phys\_box(\ldots)} & static solid AABB colliders \\
+\texttt{lt.phys\_circle(cx, cz, r)} & static solid cylinder collider \\
+\texttt{lt.phys\_resolve(x, z, r): bool} & 4-pass tangent sliding solver \\
+\texttt{lt.phys\_x()} \enskip \texttt{lt.phys\_z()} & resolved slide coordinates \\
+\texttt{lt.panel9(x,y,w,h, style)} & 9-slice HUD frame/vial \\
+\texttt{lt.heart(x,y, state)} & glossy ruby heart (0--2) \\
+\texttt{lt.draw\_sprite\_ui(tex, x,y,w,h,a)} & 3$\times$ Hi-DPI UI illustration \\
+\texttt{lt.touch\_down()} \enskip \texttt{lt.touch\_pressed()} & touch / mouse button state \\
+\texttt{lt.touch\_x()} \enskip \texttt{lt.touch\_y()} & logical 400$\times$240 touch coords \\
+\texttt{lt.pointer\_x()} \enskip \texttt{lt.pointer\_y()} & logical 400$\times$240 pointer coords \\
+\texttt{lt.tone(freq, dur, wave, vol, sl)} & 24-voice orchestral synth \\
+\texttt{lt.sfx(preset, vol=0.35)} & foley and combat SFX (0--9) \\
 \end{longtable}
 \endgroup
 

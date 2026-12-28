@@ -1,6 +1,6 @@
 \chapter{言語}
 
-本章はリファレンスです。wick v0.3 を網羅的かつ正確に説明します。ソーステキストがトークンになる仕組み、型の種類、変数のスコープ、式の組み立て方と結合の順序、文の種類、制御の流れ、関数の宣言と呼び出しを扱います。チュートリアルでは例で示したところも、本章では規則を明記します。付録Aの文法は、ここでの説明に対応する形式的な定義です。
+本章はリファレンスです。wick v0.7 を網羅的かつ正確に説明します。ソーステキストがトークンになる仕組み、型の種類、変数のスコープ、式の組み立て方と結合の順序、文の種類、制御の流れ、関数の宣言と呼び出しを扱います。チュートリアルでは例で示したところも、本章では規則を明記します。付録Aの文法は、ここでの説明に対応する形式的な定義です。
 
 \section{字句構造}
 
@@ -17,7 +17,7 @@ let x = 10   // this is a comment; it ends at the newline
 \begin{quote}
 \ttfamily let\quad fn\quad if\quad elif\quad else\quad while\quad for\\
 in\quad break\quad continue\quad return\quad true\quad false\quad nil\\
-and\quad or\quad not\quad record
+and\quad or\quad not\quad record\quad import
 \end{quote}
 
 \noindent
@@ -33,7 +33,7 @@ let b = "line one\nline two"
 let c = "she said \"hi\""
 \end{lstlisting}
 
-\paragraph{演算子と区切り記号。} 字句解析器は、複数文字のトークン `..`（範囲）、`??`（nil 合体）、`==`、`!=`、`<=`、`>=` を、できるだけ長く一致させて認識します。一文字のトークンは、算術・比較演算子 `+ - * / % < >`、代入の `=`、オプショナル値の記号 `?`、メンバーのドット `.`、グループ化と区切りの \texttt{( ) [ ] \{ \} , :} です。それ以外の文字は字句エラーになり、\texttt{unexpected character 'x'} と報告されます。
+\paragraph{演算子と区切り記号。} 字句解析器は、複数文字のトークン `..`（範囲）、`??`（nil 合体）、`==`、`!=`、`<=`、`>=`、および複合代入演算子 `+=`、`-=`、`*=`、`/=` を、できるだけ長く一致させて認識します。一文字のトークンは、算術・比較演算子 `+ - * / % < >`、代入の `=`、オプショナル値の記号 `?`、メンバーのドット `.`、グループ化と区切りの \texttt{( ) [ ] \{ \} , :} です。それ以外の文字は字句エラーになり、\texttt{unexpected character 'x'} と報告されます。
 
 \section{型}
 
@@ -54,7 +54,7 @@ wick の式にはすべて静的な型があり、コンパイル時に確定し
 \end{tabular}
 \end{center}
 
-`list` と `map` の要素型には、`num`、`bool`、`str`、または宣言済みの平坦なレコード型を使えます。v0.3 には入れ子のコンテナがありません。`list<list<num>>` や `map<list<str>>` は存在せず、指定すると \texttt{container elements must be scalar or record types} というエラーになります。第5章で添字計算による回避策を示します。
+`list` と `map` の要素型には、`num`、`bool`、`str`、または宣言済みの平坦なレコード型を使えます。v0.7 には入れ子のコンテナがありません。`list<list<num>>` や `map<list<str>>` は存在せず、指定すると \texttt{container elements must be scalar or record types} というエラーになります。第5章で添字計算による回避策を示します。
 
 \paragraph{レコード。} トップレベルの `record` で、`num`、`bool`、`str` の名前付きフィールドを宣言します。すべてのフィールド名を指定して値を作り、ドットでフィールドを参照・代入します。メソッドや入れ子のフィールドはありません。
 
@@ -104,7 +104,23 @@ let n = 3        // ERROR: 'n' already declared in this scope
 \noindent
 最後の行のエラーは \texttt{'n' already declared} です。既存の変数を変更するには、もう一度 `let` を使うのではなく、代入します。
 
-\paragraph{代入。} 代入は一つの `=` を使い、代入先の名前は宣言済みでなければなりません。未宣言の名前を読むと \texttt{unknown variable 'x' (declare it with let)}、代入すると \texttt{unknown variable 'x' --- wick has no implicit globals; use let} と報告されます。代入する値の型は変数と互換性が必要です。互換性の規則は後で説明します。
+\paragraph{代入。} 代入は `=` を使うほか、数値の変数、リストやマップの要素、レコードフィールドに対して複合代入演算子 `+=`、`-=`、`*=`、`/=` も使えます。代入先の名前は宣言済みでなければなりません。未宣言の名前を読むと \texttt{unknown variable 'x' (declare it with let)}、代入すると \texttt{unknown variable 'x' --- wick has no implicit globals; use let} と報告されます。代入する値の型は変数と互換性が必要です。互換性の規則は後で説明します。
+
+\begin{lstlisting}[language=wick]
+stamina -= 0.35
+enemy.x += enemy.vx * dt
+enemy.vx *= 0.88
+\end{lstlisting}
+
+\paragraph{マルチファイルインポート。} 規模の大きいゲームでは、補助関数、敵の AI、音楽シーケンサーなどを同じフォルダや `.lant` カートリッジ内の別 `.wick` ファイルに分け、`main.wick` の先頭で `import` により読み込めます。
+
+\begin{lstlisting}[language=wick]
+import "world.wick"
+import "enemies.wick"
+\end{lstlisting}
+
+\noindent
+インポートはコンパイル時に決定的に解決されます（最大16階層、循環参照検出付き）。カートリッジ全体で一回走査・使用前宣言の原則を維持します。
 
 \section{式と優先順位}
 
@@ -190,7 +206,7 @@ while i < 4 {
 }
 \end{lstlisting}
 
-\paragraph{\texttt{for} の範囲。} `for i in a..b` は、ループ変数 `i` を半開区間 \texttt{[a, b)}、つまり `a` から `b` の直前まで反復します。両端は `num` の式で、一度だけ評価します。ループ変数は新しい `num` のローカル変数で、スコープはループ本体です。v0.3 の反復形式はこれだけで、`for x in list` はありません。リストをたどるには添字を反復します。
+\paragraph{\texttt{for} の範囲。} `for i in a..b` は、ループ変数 `i` を半開区間 \texttt{[a, b)}、つまり `a` から `b` の直前まで反復します。両端は `num` の式で、一度だけ評価します。ループ変数は新しい `num` のローカル変数で、スコープはループ本体です。v0.7 の反復形式はこれだけで、`for x in list` はありません。リストをたどるには添字を反復します。
 
 \begin{lstlisting}[language=wick]
 for i in 0..len(xs) {
@@ -205,7 +221,7 @@ for i in 0..len(xs) {
 
 \section{関数}
 
-関数は `fn` でトップレベルにだけ宣言します。v0.3 では関数の入れ子、クロージャ、第一級の関数値はありません。入れ子の `fn` は \texttt{fn declarations can't nest} と報告されます。
+関数は `fn` でトップレベルにだけ宣言します。v0.7 では関数の入れ子、クロージャ、第一級の関数値はありません。入れ子の `fn` は \texttt{fn declarations can't nest} と報告されます。
 
 \begin{lstlisting}[language=wick]
 fn dist(ax: num, az: num, bx: num, bz: num): num {
@@ -230,7 +246,7 @@ fn fib(k: num): num {
 
 \paragraph{呼び出しの検査。} 呼び出しは完全に型検査されます。引数の数を間違えると \texttt{f() needs at least N arguments} または \texttt{f() takes N arguments} と報告されます。型を間違えると、たとえば \texttt{f() argument 3: expected num, got str} のように、関数名と引数の位置を示します。これは自作の関数にも、型付きシグネチャを登録するエンジン呼び出しにも同じように適用されます（第6章）。
 
-\paragraph{戻り値を返す経路の網羅。} v0.3 は、非 void 関数のすべての経路が値を返すかどうかをまだ検証しません。戻り値の型を宣言した関数で末尾まで到達すると、呼び出しは `nil` を返します。この挙動に依存してはいけません。第8章の制約にも記載しています。守るべき習慣は簡単です。値を返す関数の最後の文を `return` にします。
+\paragraph{戻り値を返す経路の網羅。} v0.7 は、非 void 関数のすべての経路が値を返すかどうかをまだ検証しません。戻り値の型を宣言した関数で末尾まで到達すると、呼び出しは `nil` を返します。この挙動に依存してはいけません。第8章の制約にも記載しています。守るべき習慣は簡単です。値を返す関数の最後の文を `return` にします。
 
 \section{代入の互換性}
 

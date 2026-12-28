@@ -44,6 +44,8 @@ nav:
 - 7 · Internals: 07-internals.md
 - 8 · Design and trade-offs: 08-design.md
 - 9 · Bits, bytes, and buses: 09-bits-and-buses.md
+- 10 · 3DS-class 3D & audio: 10-3ds-and-audio.md
+- 11 · Agentic & publishing: 11-agentic-and-publishing.md
 - Appendices:
   - Grammar: appendix-1.md
   - Compile errors: appendix-2.md

@@ -1,0 +1,158 @@
+\chapter{3DS 級 3D、物理、オーケストラ音源}
+
+クラシックな Lantern は、どの環境でも同じ結果を返す 400$\times$240 のソフトウェア描画を行います。Lantern 1.0 で始まり Wick 0.7 とともに到達した Lantern 1.2 では、さらに自動切り替えの第2階層が加わりました。ニンテンドー3DS の名作にならった 1200$\times$720（内部3倍解像度）の WebGL2 ハードウェア GPU パイプラインに加え、エンジン内蔵の滑らかな衝突物理と、ステレオホールリバーブ付き 24 ボイス・48 kHz オーケストラシンセサイザーを備えます。
+
+3DS GPU パイプラインを有効にする設定ファイルは不要です。ゲームが `lt.camera_oblique`、`lt.hemi_light`、`lt.toon`、`lt.shadows`、`lt.bloom`、`lt.terrain_splat`、`lt.water`、`lt.prop`、`lt.draw_char`、`lt.draw_fx`、`lt.load_img` のいずれかを呼んだ瞬間に、Lantern 1.2 は 1200$\times$720 のハードウェア描画へ自動で切り替わり、2D HUD にはおなじみの 400$\times$240 論理座標グリッドを維持します。
+
+\section{斜め投影カメラ、照明、ソフトシャドウ}
+
+真上からの見下ろしカメラでは、頭頂部と屋根しか見えません。3DS の見下ろしアクションアドベンチャーでは、投影面を前方に34度から42度傾けることで、マス目状の操作性を保ちながら、キャラクターの顔、盾、神殿のアーチ、民家の正面をはっきり見せます。
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{呼び出し} & \textbf{備考} \\
+\midrule
+\texttt{lt.sky(r0,g0,b0, r1,g1,b1)} & 上下の空グラデーション \\
+\texttt{lt.camera\_oblique(ex,ey,ez,} \texttt{tx,ty,tz, fov=48, skew=36)} & 3DS 風の斜め前方傾きカメラ \\
+\texttt{lt.hemi\_light(dx,dy,dz,} \texttt{sr,sg,sb, gr,gg,gb)} & 暖色の日光キーと寒色の反射光 \\
+\texttt{lt.toon(steps=3, rim=0.38,} \texttt{spec=0.28)} & 段階トゥーン、フレネル縁光、鏡面光 \\
+\texttt{lt.shadows(enabled: bool)} & 1024$\times$1024 の 3$\times$3 PCF ソフトシャドウ \\
+\texttt{lt.bloom(strength=0.25,} \texttt{vignette=0.18)} & ACES フィルミック調色と暖色ブルーム \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+くすんだ灰色の環境光は避けます。暖かな太陽光のキー（`1.06, 0.99, 0.84`）と、彩度のある空・緑の反射光（`0.26, 0.46, 0.54`）を組み合わせ、`lt.shadows(true)` と控えめな ACES ブルームを効かせると、白飛びを抑えた立体的な画作りになります。
+
+\section{手描きアセット、法線マップ、地形}
+
+手続きノイズだけでは手描きの筆致に届きません。継ぎ目のない 256$\times$256 の `.webp`、`.png`、または `.jpg` テクスチャを `.lant` カートリッジへ直接収め、`lt.load_img` で読み込みます。Lantern 1.2 はトリリニアミップマップと最大 8$\times$ 異方性フィルタリング付きで WebGL2 へ転送し、輝度高さからタンジェント空間の法線マップを自動生成します。レンガの目地、石畳、草むらに本物の太陽光が当たります。
+
+スニペット貼り付け時のようにファイルが存在しない場合でも、`lt.load_img` はクラッシュせず $-1$ を返します。手続きテクスチャへの安全なフォールバックは1行で書けます。
+
+\begin{lstlisting}[language=wick]
+let t_grass = lt.load_img("tex_grass.webp")
+if t_grass < 0 {
+  t_grass = lt.gen_texture(0, 1, 0.22, 0.72, 0.24)
+}
+\end{lstlisting}
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{呼び出し} & \textbf{備考} \\
+\midrule
+\texttt{lt.load\_img(path: str): num} & 画像読込と法線マップ自動生成（不在時 \texttt{-1}） \\
+\texttt{lt.gen\_texture(style, seed,} \texttt{r, g, b): num} & 手続き 256$\times$256 フォールバック（0--8） \\
+\texttt{lt.terrain(segs, amp, freq,} \texttt{seed): num} & 分割ハイトフィールド地形メッシュ \\
+\texttt{lt.terrain\_height(x, z, amp,} \texttt{freq, seed): num} & 座標 (x, z) の地形標高を取得 \\
+\texttt{lt.terrain\_splat(m, t0, t1,} \texttt{t2, t3, seed=1)} & 草・土・石畳・崖の4層スプラット合成 \\
+\texttt{lt.water(x, y, z, w, d, t)} & 2層スクロールのコースティクス水面 \\
+\texttt{lt.draw\_sprite\_ui(tex, x, y,} \texttt{w, h, a=1)} & 3$\times$ 高解像度で手描き UI を描画 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{造形プロップと関節キャラクターリグ}
+
+素の球体や円錐だけでは試作品に見えてしまいます。`lt.load_mesh("model.obj")` で独自の Wavefront `.obj` モデルを読み込むか、16種類の組み込み 3DS 造形プロップ（`lt.prop(0..15)`：石造りの民家、スイッチ台座、苔むした塀、7層オークの木、木橋、勇者、神殿のアーチ、宝箱、崖端、刈れる茂み、守護ゴーレムボス、スライム、神殿騎士、花束、松明の燭台、ルーン石柱）を使い、さらに `lt.draw_char` で骨格アニメーション付きキャラクターを描画します。
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{呼び出し} & \textbf{備考} \\
+\midrule
+\texttt{lt.prop(kind: num): num} & 組み込み 3DS 造形プロップ（0--15） \\
+\texttt{lt.draw\_fx(m, x,y,z, rx,ry,rz,} \texttt{sx,sy,sz, r,g,b, tex, ao, wind, glow)} & 頂点 AO、風揺れ、発光付きで描画 \\
+\texttt{lt.draw\_char(kind, x,y,z, yaw,} \texttt{walk, spd, swing, dash, upg, flash)} & 関節 3DS 勇者（0）およびボス（2）リグ \\
+\texttt{lt.arc3d(x,y,z, r0,r1, a0,a1,} \texttt{r,g,b, a=0.85)} & 加算発光の 3D 剣閃・衝撃波アーク \\
+\texttt{lt.panel9(x, y, w, h, style)} & 9スライス羊皮紙・ピル・バナー・ゲージ \\
+\texttt{lt.heart(x, y, state=2)} & 光沢ルビーのハート（0 空、1 半、2 満） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{滑らかな衝突物理}
+
+簡易な座標クランプでは角に引っかかり、操作感が重くなります。Lantern 1.2 は4反復の円対 AABB および円対円の接線スライド解決器をエンジンに内蔵しました。ゾーン入場時に静的コライダを登録し、移動するアクターを1回の呼び出しで解決します。
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{呼び出し} & \textbf{備考} \\
+\midrule
+\texttt{lt.phys\_clear()} & ゾーン切替時に静的コライダを消去 \\
+\texttt{lt.phys\_box(cx, cz, hw, hd)} & 軸平行の固体ボックスを登録 \\
+\texttt{lt.phys\_circle(cx, cz, r)} & 固体円柱（幹や石柱）を登録 \\
+\texttt{lt.phys\_resolve(x, z, r): bool} & 接線スライド解決（衝突時 true） \\
+\texttt{lt.phys\_x(): num} \enskip \texttt{lt.phys\_z(): num} & 解決後の X・Z 座標を取得 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{24 ボイス・オーケストラ音源と効果音}
+
+カートリッジには外部 `.wav` 音源を同梱できるほか、アセットなしでも Lantern 1.2 内蔵の 24 ボイス・48 kHz ステレオ・オーケストラシンセサイザー（ホールリバーブ付き）で鳴らせます。`lt.tone` は8音色（0 フィルタ付きパルス、1 息遣いのあるオカリナ笛、2 コンサートハープ、3 フォーリーノイズ、4 弦楽アンサンブル、5 クリスタルチェレスタ、6 ティンパニ、7 ブラスホルン）を、`lt.sfx` は10種類の即戦力効果音（0 剣閃、1 宝石チャイム、2 斬撃ヒット、3 被弾、4 謎解きアルペジオ、5 勝利ファンファーレ、6 ダッシュ風切り、7 ボス衝撃、8 足音、9 ハート回復）を提供します。
+
+\section{Wick 0.7 でまとめる}
+
+次のリストは、斜め投影カメラ、半球照明、ソフトシャドウ、滑らかな衝突物理、関節勇者リグ、合成戦闘効果音を一つの実行可能なシーンにまとめた例です。
+
+\begin{lstlisting}[language=wick]
+let t_grass = lt.gen_texture(0, 1, 0.22, 0.72, 0.24)
+let t_dirt  = lt.gen_texture(2, 3, 0.80, 0.66, 0.44)
+let t_stone = lt.gen_texture(5, 6, 0.56, 0.58, 0.62)
+let t_cliff = lt.gen_texture(8, 9, 0.74, 0.44, 0.28)
+let ground  = lt.terrain(24, 0.35, 5.0, 1)
+let tree    = lt.prop(3)
+
+let px = 0.0
+let pz = 2.0
+let yaw = 0.0
+let walk = 0.0
+let swing = 0.0
+
+lt.phys_clear()
+lt.phys_circle(-3.0, -2.0, 0.9)
+
+fn update(dt: num) {
+  let mx = 0.0
+  let mz = 0.0
+  if lt.key("left") or lt.key("a")  { mx -= 1.0 }
+  if lt.key("right") or lt.key("d") { mx += 1.0 }
+  if lt.key("up") or lt.key("w")    { mz -= 1.0 }
+  if lt.key("down") or lt.key("s")  { mz += 1.0 }
+  let mag = sqrt(mx * mx + mz * mz)
+  if mag > 0.01 {
+    mx /= mag
+    mz /= mag
+    yaw = atan2(mx, mz)
+    walk += dt * 8.0
+    lt.phys_resolve(px + mx * 4.2 * dt, pz + mz * 4.2 * dt, 0.45)
+    px = lt.phys_x()
+    pz = lt.phys_z()
+  }
+  if lt.pressed("z") and swing <= 0.0 {
+    swing = 0.24
+    lt.sfx(0, 0.4)
+  }
+  if swing > 0.0 { swing = max(0.0, swing - dt) }
+}
+
+fn draw() {
+  lt.sky(0.32, 0.62, 0.94, 0.76, 0.89, 0.98)
+  lt.shadows(true)
+  lt.bloom(0.24, 0.14)
+  lt.hemi_light(0.55, 0.95, 0.42, 1.06, 0.99, 0.84, 0.26, 0.46, 0.54)
+  lt.toon(3.5, 0.36, 0.32)
+  lt.camera_oblique(px, 9.5, pz + 7.2, px, 0.4, pz, 46, 36)
+  lt.terrain_splat(ground, t_grass, t_dirt, t_stone, t_cliff, 1)
+  lt.draw_fx(tree, -3.0, 0.0, -2.0, 0,0,0, 1,1,1, 1,1,1, -1, 0.4, 0.04, 0)
+  lt.shadow(px, 0.03, pz, 0.52, 0.45)
+  lt.draw_char(0, px, 0.0, pz, yaw, walk, 1.0, swing, 0.0, 0, 0)
+  lt.heart(10, 10, 2)
+  lt.print("EMERALD VALE", 292, 10, 1.0, 0.96, 0.78, 1.0)
+}
+\end{lstlisting}

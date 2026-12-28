@@ -1,0 +1,128 @@
+\chapter{Agentic Development and Cross-Platform Publishing}
+
+Wick 0.7 and Lantern 1.2 are designed not only for human programmers, but
+also for autonomous coding agents working alongside you --- Claude Code,
+Codex, Cursor, and Gemini. The same properties that eliminate late-night bugs
+for humans (static types, explicit `T?` optionals, deterministic `rand()`,
+and fixed-step `check()` assertions) also eliminate hallucinated APIs and
+silent runtime failures when an agent edits a game.
+
+\section{The machine-readable contract (\texttt{llms.txt})}
+
+Rather than forcing an agent to guess engine bindings from scattered forum
+posts, the ecosystem publishes a single compact specification at
+\texttt{https://play.famemu.aulenor.com/llms.txt} (mirrored at
+\texttt{https://famemu.aulenor.com/llms.txt}). Dropping that URL into an
+agent session provides the complete Wick 0.7 grammar rules, the exact typed
+`lt.*` 3D GPU, physics, and audio signatures, the nine 3DS visual craft rules,
+and the `LANTPKG1` packaging format.
+
+\section{Multi-file \texttt{.lant} cartridges}
+
+A finished game ships as a single self-contained `.lant` binary using the
+CRC-32-checked `LANTPKG1` container format. Every file the game needs lives
+inside one portable archive:
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.34\linewidth}p{0.58\linewidth}@{}}
+\toprule
+\textbf{Cartridge entry} & \textbf{Role} \\
+\midrule
+\texttt{game.info} & title, author, summary, controls, version metadata \\
+\texttt{main.wick} & entry point with \texttt{update(dt)} and \texttt{draw()} \\
+\texttt{*.wick} & imported modules (\texttt{world.wick}, \texttt{audio.wick}, \ldots) \\
+\texttt{*.webp / *.png / *.bmp} & hand-painted textures and HUD art (auto normal maps) \\
+\texttt{*.obj} & custom low-poly Wavefront 3D meshes \\
+\texttt{*.wav} & optional PCM sound effects and voice clips \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Keep total cartridge size compact --- ideally 150 KB to 400 KB (and under
+1 MB) --- so games launch instantaneously in mobile browsers and download
+offline in a fraction of a second inside native Famemu apps.
+
+\section{The \texttt{famemu} CLI and headless verification}
+
+The zero-dependency Node CLI (`tools/famemu-cli/famemu.mjs` in the Lantern
+repository) closes the inner loop from terminal or CI without opening a
+browser:
+
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,keywordstyle={}]
+# 1. Scaffold a 3DS-class multi-file Wick 0.7 project
+famemu init my-quest --template 3ds-zelda
+cd my-quest
+
+# 2. Type-check and run 120 simulated frames headlessly
+famemu check
+
+# 3. Pack a CRC-32 verified LANTPKG1 cartridge
+famemu pack -o my-quest.lant
+
+# 4. Publish with Steamworks cover capsule and screenshots
+export FAMEMU_API_KEY="fmk_live_..."
+famemu publish my-quest.lant \
+  --title "My Quest" \
+  --cover ./cover.png \
+  --shot ./shot1.png \
+  --genre "3D Adventure" \
+  --tags "3DS,Wick 0.7,Action" \
+  --rating "Everyone" \
+  --version "1.0.0"
+\end{lstlisting}
+
+\noindent
+`famemu check` compiles every imported module and steps the real WebAssembly
+runtime for 120 deterministic frames with synthetic directional and action
+inputs, catching nil dereferences, missing assets, and runtime assertions
+before publication.
+
+\section{Native and Web Agentic Studios}
+
+Creators who prefer a visual workspace can build in two synchronized studios
+that share the exact same project structure and CRC-32 packager:
+
+\begin{itemize}
+\item \textbf{Web Agentic Studio} (\texttt{play.famemu.aulenor.com/studio}):
+a 3-pane browser IDE with a multi-file explorer, 12-item 3DS prop palette,
+live 60 FPS WebGL2 preview, 120-frame headless audit, 1-click screenshot and
+16:9 cover capture, and zero-server `#wick=` share links.
+\item \textbf{Native Famemu Studios (macOS, iOS, iPadOS, Android)}: built
+directly inside the native Famemu apps with SwiftUI on Apple platforms and
+Material You on Android, featuring multi-file `.wick` tabs, 3DS prop chips,
+native 60 FPS preview, and 1-click Agent Context Pack sharing.
+\end{itemize}
+
+Both studios support the structured \textbf{JSON Patch Bridge}: copy the
+Agent Context Pack, hand it to your coding agent, and apply the returned
+file-patch JSON in one click:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,keywordstyle={}]
+{
+  "files": [
+    { "path": "world.wick", "content": "// updated zone..." },
+    { "path": "main.wick",  "content": "import \"world.wick\"\n..." }
+  ]
+}
+\end{lstlisting}
+
+\section{Write once, play everywhere}
+
+Publishing a single `.lant` cartridge with a 16:9 painted cover capsule and
+store metadata distributes your game across the entire Famemu ecosystem at
+once:
+
+\begin{itemize}
+\item \textbf{Browser Play} (\texttt{play.famemu.aulenor.com/play/<slug>}):
+instant 60 FPS play inside a realistic 4-finish handheld shell with 1-tap
+Horizontal Big-Screen mode, keyboard, mouse, touch, and gamepad support.
+\item \textbf{Native macOS, iOS, iPadOS, and Android apps}: your cartridge
+appears in the native Storefront with Spotlight art, detail sheets, CRC-32
+verification, offline 60 FPS play, hardware haptics (Force Touch, Taptic
+Engine, and Android VibratorManager), and portable `.famsave` sync.
+\item \textbf{Multi-bit companion engines}: alongside Lantern 1.2 for 3DS
+and HD-2D games, the same store and handheld shell run 8-bit (`Ember 8`),
+16-bit (`Ember 16`), and 32-bit (`Ember 32`) cartridges with 2-player WebRTC
+netplay.
+\end{itemize}

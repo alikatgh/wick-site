@@ -1,0 +1,89 @@
+\chapter{エージェント開発とマルチプラットフォーム公開}
+
+Wick 0.7 と Lantern 1.2 は、人間のプログラマだけでなく、Claude Code、Codex、Cursor、Gemini のような自律コーディングエージェントと協働するために設計されています。人間にとって深夜のバグを防ぐ性質（静的な型、明示的な `T?`、決定的な `rand()`、固定刻みの `check()` 表明）は、そのままエージェントによる存在しない API の捏造や静かな実行時クラッシュを防ぎます。
+
+\section{機械可読な仕様契約（\texttt{llms.txt}）}
+
+エージェントが断片的な情報からエンジン API を推測しなくて済むよう、エコシステム全体で一つの簡潔な仕様書を \texttt{https://play.famemu.aulenor.com/llms.txt}（ミラー：\texttt{https://famemu.aulenor.com/llms.txt}）に公開しています。この URL をエージェントに渡すだけで、Wick 0.7 の文法、型付き `lt.*` 3D GPU・物理・音源シグネチャ、3DS 造形9原則、`LANTPKG1` パッケージ仕様がすべて揃います。
+
+\section{マルチファイル \texttt{.lant} カートリッジ}
+
+完成したゲームは、CRC-32 検証付きの `LANTPKG1` コンテナ形式による単一の `.lant` バイナリとして出荷します。必要なファイルはすべて一つの可搬アーカイブへ収めます。
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.34\linewidth}p{0.58\linewidth}@{}}
+\toprule
+\textbf{カートリッジ項目} & \textbf{役割} \\
+\midrule
+\texttt{game.info} & タイトル、作者、概要、操作説明、バージョン情報 \\
+\texttt{main.wick} & \texttt{update(dt)} と \texttt{draw()} を持つ入口 \\
+\texttt{*.wick} & インポートするモジュール（\texttt{world.wick} 等） \\
+\texttt{*.webp / *.png / *.bmp} & 手描きテクスチャと HUD 画像（法線マップ自動生成） \\
+\texttt{*.obj} & 独自のローポリ Wavefront 3D メッシュ \\
+\texttt{*.wav} & 任意の効果音および音声クリップ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+カートリッジ全体のサイズは 150 KB から 400 KB 程度（最大 1 MB 未満）に抑えます。モバイルブラウザで即座に起動し、ネイティブ Famemu アプリでも一瞬でオフライン保存できます。
+
+\section{\texttt{famemu} CLI とヘッドレス検証}
+
+依存ライブラリのない Node CLI（Lantern リポジトリの `tools/famemu-cli/famemu.mjs`）を使うと、ブラウザを開かずにターミナルや CI だけで開発ループを完結できます。
+
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,keywordstyle={}]
+# 1. Scaffold a 3DS-class multi-file Wick 0.7 project
+famemu init my-quest --template 3ds-zelda
+cd my-quest
+
+# 2. Type-check and run 120 simulated frames headlessly
+famemu check
+
+# 3. Pack a CRC-32 verified LANTPKG1 cartridge
+famemu pack -o my-quest.lant
+
+# 4. Publish with Steamworks cover capsule and screenshots
+export FAMEMU_API_KEY="fmk_live_..."
+famemu publish my-quest.lant \
+  --title "My Quest" \
+  --cover ./cover.png \
+  --shot ./shot1.png \
+  --genre "3D Adventure" \
+  --tags "3DS,Wick 0.7,Action" \
+  --rating "Everyone" \
+  --version "1.0.0"
+\end{lstlisting}
+
+\noindent
+`famemu check` はインポートされた全モジュールをコンパイルし、本物の WebAssembly ランタイムで合成入力を与えながら 120 フレームを決定的に実行します。公開前に未初期化やアセット欠落、表明失敗を確実に検出します。
+
+\section{ネイティブおよび Web の Agentic Studio}
+
+視覚的な作業環境を好む開発者向けに、同じプロジェクト構造と CRC-32 パッケージャを共有する二つのスタジオを用意しています。
+
+\begin{itemize}
+\item \textbf{Web Agentic Studio}（\texttt{play.famemu.aulenor.com/studio}）：マルチファイルエクスプローラ、12種の 3DS プロップパレット、ライブ 60 FPS WebGL2 プレビュー、120 フレーム自動監査、1クリックのスクリーンショット・16:9 カバー撮影、サーバー不要の `#wick=` 共有リンクを備えた3ペイン IDE です。
+\item \textbf{ネイティブ Famemu Studio（macOS、iOS、iPadOS、Android）}：Apple 環境では SwiftUI、Android では Material You でネイティブ実装し、マルチファイル `.wick` タブ、3DS プロップチップ、ネイティブ 60 FPS 実行、1クリックの Agent Context Pack 共有を備えます。
+\end{itemize}
+
+どちらのスタジオも構造化された \textbf{JSON パッチブリッジ} に対応します。Agent Context Pack をコピーしてエージェントへ渡し、返ってきた JSON パッチを1クリックで適用できます。
+
+\begin{lstlisting}[basicstyle=\ttfamily\small,keywordstyle={}]
+{
+  "files": [
+    { "path": "world.wick", "content": "// updated zone..." },
+    { "path": "main.wick",  "content": "import \"world.wick\"\n..." }
+  ]
+}
+\end{lstlisting}
+
+\section{一度書けば、すべての端末で遊べる}
+
+16:9 の手描きカバーとストア情報とともに1本の `.lant` カートリッジを公開すると、Famemu エコシステム全体へ一斉に配信されます。
+
+\begin{itemize}
+\item \textbf{ブラウザプレイ}（\texttt{play.famemu.aulenor.com/play/<slug>}）：4色のリアルな携帯機シェル上で 60 FPS 即時実行でき、ワンタップの横向き大画面モード、キーボード、マウス、タッチ、ゲームパッドに対応します。
+\item \textbf{macOS、iOS、iPadOS、Android ネイティブアプリ}：ネイティブのストアフロントにカバー付きで並び、CRC-32 検証、オフライン 60 FPS 実行、ハードウェア触覚フィードバック（Force Touch、Taptic Engine、Android VibratorManager）、可搬な `.famsave` 同期を備えます。
+\item \textbf{マルチビット姉妹エンジン}：3DS・HD-2D 向けの Lantern 1.2 と並び、同じストアと携帯機シェルで 8ビット（`Ember 8`）、16ビット（`Ember 16`）、32ビット（`Ember 32`）のカートリッジと 2人用 WebRTC ネットプレイを動かせます。
+\end{itemize}

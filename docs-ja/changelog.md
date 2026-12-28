@@ -22,6 +22,8 @@
   - **ネイティブ macOS Agentic Studio**：SwiftUI 製 3 ペイン Studio を macOS 版 Famemu に統合（`⌘R` ネイティブ実行、CRC-32 `LANTPKG1` 生成、Steam 準拠直接公開）。
   - **Steam 準拠公開チェックリスト**：`play.famemu.aulenor.com` および `famemu` CLI（`--cover`、`--shot`、`--tags`、`--rating`、`--version`、`fmk_live_...` API キー）。
   - **公式 7 タイトルを全面刷新**：描き下ろし 16:9 Steam カバーアートと高精細ゲームプレイギャラリーを搭載（`Vale of Embers 3.5`、`Kora Night 2.0`、`Rocket Rush 32/16/8`、`BitLab 8080 2.0`、`WickLab 3D 2.0`）。
+- **書籍『Wick プログラミング言語』（バージョン 0.7 PDF ＆ オンライン版 — 英語・日本語）:**
+  - 正本 LaTeX 原稿および PDF（`wick-book.pdf`・`wick-book-ja.pdf`）をバージョン 0.3 から **バージョン 0.7** へ全面改訂。新章 **第10章**（3DS 級 3D、物理、オーケストラ音源）と **第11章**（エージェント開発とマルチプラットフォーム公開）、改訂版文法・早見表付録を収録。
 
 ---
 

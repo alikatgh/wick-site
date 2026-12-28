@@ -22,6 +22,8 @@ Complete release history for the **Wick** programming language and the **Lantern
   - **Super-Native macOS Agentic Studio** built in SwiftUI inside Famemu macOS (`⌘R` native build & play, CRC-32 `LANTPKG1` bundler, direct Steamworks publisher).
   - **Steamworks Storefront Playbook** on `play.famemu.aulenor.com` and `famemu` CLI (`--cover`, `--shot`, `--tags`, `--rating`, `--version`, `fmk_live_...` API keys).
   - **All 7 official games upgraded** with bespoke painted 16:9 Steam Header Cover Capsules and live gameplay galleries (`Vale of Embers 3.5`, `Kora Night 2.0`, `Rocket Rush 32/16/8`, `BitLab 8080 2.0`, `WickLab 3D 2.0`).
+- **The Wick Book (Version 0.7 PDF & Online Edition — EN & JA):**
+  - Re-typeset canonical LaTeX book (`wick-book.pdf` and `wick-book-ja.pdf`) from Version 0.3 to **Version 0.7** with two new chapters: **Chapter 10** (*3DS-Class 3D, Physics, and Orchestral Audio*) and **Chapter 11** (*Agentic Development and Cross-Platform Publishing*), plus updated Grammar and Quick Reference appendices.
 
 ---
 

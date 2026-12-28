@@ -46,6 +46,8 @@ nav:
 - 7 · 内部構造: 07-internals.md
 - 8 · 設計とトレードオフ: 08-design.md
 - 9 · ビット・バイト・バス: 09-bits-and-buses.md
+- 10 · 3DS 級 3D・物理・音源: 10-3ds-and-audio.md
+- 11 · エージェント開発と公開: 11-agentic-and-publishing.md
 - 付録:
   - 文法: appendix-1.md
   - コンパイルエラー: appendix-2.md

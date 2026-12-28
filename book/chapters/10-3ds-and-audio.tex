@@ -1,0 +1,199 @@
+\chapter{3DS-Class 3D, Physics, and Orchestral Audio}
+
+Classic Lantern renders crisp 400$\times$240 software-rasterised frames that
+run identically everywhere. Starting with Lantern 1.0 and culminating in
+Lantern 1.2 alongside Wick 0.7, the engine adds a second automatic tier: a
+1200$\times$720 (3$\times$ internal resolution) WebGL2 hardware GPU pipeline
+modelled on Nintendo 3DS classics, paired with engine-level solid sliding
+physics and a 24-voice 48 kHz orchestral synthesizer with stereo hall reverb.
+
+You do not flip a manifest switch to enable the 3DS GPU pipeline. The moment
+a game calls any 3DS GPU function --- `lt.camera_oblique`, `lt.hemi_light`,
+`lt.toon`, `lt.shadows`, `lt.bloom`, `lt.terrain_splat`, `lt.water`,
+`lt.prop`, `lt.draw_char`, `lt.draw_fx`, or `lt.load_img` --- Lantern 1.2
+activates the 1200$\times$720 hardware renderer while keeping your 2D HUD in
+the familiar 400$\times$240 logical coordinate grid.
+
+\section{Oblique camera, lighting, and soft shadows}
+
+Pure top-down cameras show only the tops of heads and roofs. Top-down 3DS
+action-adventures tilt the projection plane forward by 34 to 42 degrees so
+players keep crisp grid-aligned movement while clearly reading character
+faces, shields, arched temple doorways, and cottage facades.
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Notes} \\
+\midrule
+\texttt{lt.sky(r0,g0,b0, r1,g1,b1)} & top-to-bottom sky gradient \\
+\texttt{lt.camera\_oblique(ex,ey,ez,} \texttt{tx,ty,tz, fov=48, skew=36)} & 3DS oblique tilt-forward camera \\
+\texttt{lt.hemi\_light(dx,dy,dz,} \texttt{sr,sg,sb, gr,gg,gb)} & warm sun key plus cool bounce fill \\
+\texttt{lt.toon(steps=3, rim=0.38,} \texttt{spec=0.28)} & stepped toon ramp, Fresnel rim, spec \\
+\texttt{lt.shadows(enabled: bool)} & 1024$\times$1024 3$\times$3 PCF soft shadows \\
+\texttt{lt.bloom(strength=0.25,} \texttt{vignette=0.18)} & ACES filmic grading and warm bloom \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Avoid muddy gray ambient shadows. Pair a warm sunlit key colour
+(`1.06, 0.99, 0.84`) with a saturated cool sky-emerald bounce fill
+(`0.26, 0.46, 0.54`), enable `lt.shadows(true)`, and finish with subtle ACES
+filmic bloom so bright stone highlights stay rich without clipping.
+
+\section{Hand-painted assets, normal maps, and terrain}
+
+Procedural noise alone cannot match brushwork. Pack seamless 256$\times$256
+`.webp`, `.png`, or `.jpg` textures directly inside your `.lant` cartridge
+and load them with `lt.load_img`. Lantern 1.2 uploads them to WebGL2 with
+trilinear mipmaps, up to 8$\times$ anisotropic filtering, and automatically
+generates a companion tangent-space normal map from luminance height so brick
+seams, cobblestones, and grass blades catch directional sunlight.
+
+If an asset file is absent (for example in a pasted snippet), `lt.load_img`
+returns $-1$ rather than crashing, making a graceful procedural fallback one
+line of Wick:
+
+\begin{lstlisting}[language=wick]
+let t_grass = lt.load_img("tex_grass.webp")
+if t_grass < 0 {
+  t_grass = lt.gen_texture(0, 1, 0.22, 0.72, 0.24)
+}
+\end{lstlisting}
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Notes} \\
+\midrule
+\texttt{lt.load\_img(path: str): num} & decode image + auto normal map (\texttt{-1} if absent) \\
+\texttt{lt.gen\_texture(style, seed,} \texttt{r, g, b): num} & procedural 256$\times$256 fallback (styles 0--8) \\
+\texttt{lt.terrain(segs, amp, freq,} \texttt{seed): num} & subdivided heightfield mesh \\
+\texttt{lt.terrain\_height(x, z, amp,} \texttt{freq, seed): num} & query heightfield elevation at (x, z) \\
+\texttt{lt.terrain\_splat(m, t0, t1,} \texttt{t2, t3, seed=1)} & 4-channel grass/dirt/stone/cliff blend \\
+\texttt{lt.water(x, y, z, w, d, t)} & dual-layer animated caustic water \\
+\texttt{lt.draw\_sprite\_ui(tex, x, y,} \texttt{w, h, a=1)} & draw painted UI art at 3$\times$ Hi-DPI \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Sculpted props and articulated character rigs}
+
+Raw spheres and cones immediately look like prototypes. Pack custom Wavefront
+`.obj` models via `lt.load_mesh("model.obj")`, use the 16 built-in sculpted
+3DS props (`lt.prop(0..15)`: stone cottage, switch pedestal, mossy fence,
+7-lobe oak tree, plank bridge, hero, temple archway, treasure chest, cliff
+edge, cuttable bush, guardian golem boss, chu slime, sentinel knight, flower
+clump, torch brazier, rune pillar), or draw articulated skeletal characters
+with `lt.draw_char`:
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Notes} \\
+\midrule
+\texttt{lt.prop(kind: num): num} & built-in sculpted 3DS props 0--15 \\
+\texttt{lt.draw\_fx(m, x,y,z, rx,ry,rz,} \texttt{sx,sy,sz, r,g,b, tex, ao, wind, glow)} & draw with baked vertex AO, wind sway, glow \\
+\texttt{lt.draw\_char(kind, x,y,z, yaw,} \texttt{walk, spd, swing, dash, upg, flash)} & articulated 3DS hero (0) or boss (2) rig \\
+\texttt{lt.arc3d(x,y,z, r0,r1, a0,a1,} \texttt{r,g,b, a=0.85)} & additive 3D sword slash or shockwave arc \\
+\texttt{lt.panel9(x, y, w, h, style)} & 9-slice parchment, pill, banner, stamina vial \\
+\texttt{lt.heart(x, y, state=2)} & glossy ruby heart (0 empty, 1 half, 2 full) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Solid sliding physics}
+
+Ad-hoc bounding-box clamps snag on corners and feel sticky. Lantern 1.2 ships
+a deterministic 4-iteration circle-vs-AABB and circle-vs-circle tangent
+sliding solver inside the engine. Register static obstacles when entering a
+zone, then resolve any moving actor in one call:
+
+\begin{center}
+\small\begin{tabular}{@{}p{0.44\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Call} & \textbf{Notes} \\
+\midrule
+\texttt{lt.phys\_clear()} & clear static colliders on zone change \\
+\texttt{lt.phys\_box(cx, cz, hw, hd)} & register solid axis-aligned box \\
+\texttt{lt.phys\_circle(cx, cz, r)} & register solid cylinder (trees, pillars) \\
+\texttt{lt.phys\_resolve(x, z, r): bool} & solve tangent slide; true if collided \\
+\texttt{lt.phys\_x(): num} \enskip \texttt{lt.phys\_z(): num} & read resolved X and Z coordinates \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{24-voice orchestral and foley audio}
+
+Every cartridge can ship external `.wav` clips or run completely asset-free
+on Lantern 1.2's built-in 24-voice, 48 kHz stereo orchestral synthesizer with
+algorithmic hall reverb. `lt.tone` offers eight voiced instruments (0 filtered
+pulse, 1 breathy ocarina flute, 2 concert harp pluck, 3 foley noise, 4
+chamber strings pad, 5 crystal celesta, 6 timpani drum, 7 brass horn), and
+`lt.sfx` provides ten tactile gameplay presets (0 sword whoosh, 1 gem chime,
+2 slice impact, 3 hurt, 4 puzzle arpeggio, 5 victory fanfare, 6 dash whoosh,
+7 boss slam, 8 soft footstep, 9 heart sparkle).
+
+\section{Putting it together in Wick 0.7}
+
+The listing below combines oblique camera projection, hemisphere lighting,
+soft shadows, solid sliding collision, an articulated hero rig, and
+synthesized combat audio into one compact runnable scene:
+
+\begin{lstlisting}[language=wick]
+let t_grass = lt.gen_texture(0, 1, 0.22, 0.72, 0.24)
+let t_dirt  = lt.gen_texture(2, 3, 0.80, 0.66, 0.44)
+let t_stone = lt.gen_texture(5, 6, 0.56, 0.58, 0.62)
+let t_cliff = lt.gen_texture(8, 9, 0.74, 0.44, 0.28)
+let ground  = lt.terrain(24, 0.35, 5.0, 1)
+let tree    = lt.prop(3)
+
+let px = 0.0
+let pz = 2.0
+let yaw = 0.0
+let walk = 0.0
+let swing = 0.0
+
+lt.phys_clear()
+lt.phys_circle(-3.0, -2.0, 0.9)
+
+fn update(dt: num) {
+  let mx = 0.0
+  let mz = 0.0
+  if lt.key("left") or lt.key("a")  { mx -= 1.0 }
+  if lt.key("right") or lt.key("d") { mx += 1.0 }
+  if lt.key("up") or lt.key("w")    { mz -= 1.0 }
+  if lt.key("down") or lt.key("s")  { mz += 1.0 }
+  let mag = sqrt(mx * mx + mz * mz)
+  if mag > 0.01 {
+    mx /= mag
+    mz /= mag
+    yaw = atan2(mx, mz)
+    walk += dt * 8.0
+    lt.phys_resolve(px + mx * 4.2 * dt, pz + mz * 4.2 * dt, 0.45)
+    px = lt.phys_x()
+    pz = lt.phys_z()
+  }
+  if lt.pressed("z") and swing <= 0.0 {
+    swing = 0.24
+    lt.sfx(0, 0.4)
+  }
+  if swing > 0.0 { swing = max(0.0, swing - dt) }
+}
+
+fn draw() {
+  lt.sky(0.32, 0.62, 0.94, 0.76, 0.89, 0.98)
+  lt.shadows(true)
+  lt.bloom(0.24, 0.14)
+  lt.hemi_light(0.55, 0.95, 0.42, 1.06, 0.99, 0.84, 0.26, 0.46, 0.54)
+  lt.toon(3.5, 0.36, 0.32)
+  lt.camera_oblique(px, 9.5, pz + 7.2, px, 0.4, pz, 46, 36)
+  lt.terrain_splat(ground, t_grass, t_dirt, t_stone, t_cliff, 1)
+  lt.draw_fx(tree, -3.0, 0.0, -2.0, 0,0,0, 1,1,1, 1,1,1, -1, 0.4, 0.04, 0)
+  lt.shadow(px, 0.03, pz, 0.52, 0.45)
+  lt.draw_char(0, px, 0.0, pz, yaw, walk, 1.0, swing, 0.0, 0, 0)
+  lt.heart(10, 10, 2)
+  lt.print("EMERALD VALE", 292, 10, 1.0, 0.96, 0.78, 1.0)
+}
+\end{lstlisting}

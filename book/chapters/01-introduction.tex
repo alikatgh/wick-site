@@ -102,14 +102,15 @@ why some feature works the way it does, the answer is almost always one of
 these.
 
 \paragraph{Small.} wick is deliberately Lua-1.0 small. The entire
-implementation is about two thousand lines of dependency-free \mbox{C\texttt{++}}:
-lexer, compiler, virtual machine, garbage collector, and built-ins. There
-are no closures, no classes, no modules, no metatables, no varargs, and no
-string methods in v0.3. Every one of those omissions is listed in
-Chapter~8 with its workaround and its place on the roadmap. Smallness is not
-an accident we are apologising for; it is a feature we are defending. A
-language you can read in an afternoon is a language whose behaviour you can
-predict at three in the morning.
+implementation is compact, dependency-free \mbox{C\texttt{++}}:
+lexer, compiler, virtual machine, garbage collector, and built-ins. Even in
+v0.7 --- with flat records, bitwise math, compound assignment, multi-file
+`import`, and the Lantern 1.2 3DS GPU bindings --- there are still no
+closures, no classes, no metatables, no varargs, and no string methods.
+Every omission is listed in Chapter~8 with its workaround and its place on
+the roadmap. Smallness is not an accident we are apologising for; it is a
+feature we are defending. A language you can read in an afternoon is a
+language whose behaviour you can predict at three in the morning.
 
 \paragraph{Typed.} Every expression has a static type, known at the moment
 the compiler emits code for it. Types are inferred wherever inference has
@@ -156,13 +157,22 @@ compilation, the stack VM, frame-boundary garbage collection, and how to
 embed wick in your own \mbox{C\texttt{++}}.
 \item \textbf{Chapter~8} is the design rationale --- wick against Lua on the
 same real game, the honest trade-offs, and the roadmap philosophy.
+\item \textbf{Chapter~9} introduces bitwise operations, explicit `u8`/`u16`
+register widths, and hex/binary formatting for processor-building games.
+\item \textbf{Chapter~10} covers Lantern 1.2's 3DS-class WebGL2 3D GPU
+pipeline: oblique cameras, soft shadows, hand-painted normal-mapped textures,
+articulated character rigs, solid sliding physics, and 24-voice orchestral
+audio synthesis.
+\item \textbf{Chapter~11} presents the agentic-first workflow: `llms.txt`,
+multi-file `.lant` cartridges, the `famemu` CLI, native and web Agentic
+Studios, and single-cartridge publishing to Web, iOS, macOS, and Android.
 \item The \textbf{appendices} give the full grammar in EBNF, the complete
 compile-error catalogue, and quick-reference tables for the built-ins and the
 engine API.
 \end{itemize}
 
 Throughout, code set in \texttt{this face} is wick unless a caption says
-otherwise. Every listing is real v0.3 wick and would compile; where a listing
+otherwise. Every listing is real v0.7 wick and would compile; where a listing
 is deliberately wrong to show a compile error, the error message is quoted
 next to it. When we show Lua, it is the twin of a wick sample, and it is
 labelled as Lua.

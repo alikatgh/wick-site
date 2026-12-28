@@ -38,7 +38,7 @@
 % --- the wick listings language -------------------------------------------
 \lstdefinelanguage{wick}{
   morekeywords={let,fn,if,elif,else,while,for,in,break,continue,return,%
-                true,false,nil,and,or,not,record},
+                true,false,nil,and,or,not,record,import},
   morekeywords=[2]{num,bool,str,list,map,void},
   sensitive=true,
   morecomment=[l]{//},
@@ -102,7 +102,7 @@
 \vfill
 {\large The lantern engine authors\par}
 \vspace{0.8em}
-{\normalsize Version 0.3 \quad\textbullet\quad 2026\par}
+{\normalsize Version 0.7 \quad\textbullet\quad 2026\par}
 \vspace{1.2in}
 \end{titlepage}
 
@@ -110,18 +110,19 @@
 \thispagestyle{empty}
 \null\vfill
 \noindent
-\textit{The wick Programming Language}, version 0.3.\par
+\textit{The wick Programming Language}, version 0.7.\par
 \vspace{0.6em}
 \noindent
 wick and the lantern engine are open source under the zlib license. The
 language implementation --- lexer, one-pass typed compiler, bytecode, and
-stack virtual machine --- is about two thousand lines of dependency-free
-\mbox{C\texttt{++}}, and lives with the engine at
+stack virtual machine --- is compact, dependency-free \mbox{C\texttt{++}},
+and lives with the Lantern 1.2 engine at
 \texttt{github.com/alikatgh/lantern}.\par
 \vspace{0.6em}
 \noindent
 This book was typeset in Latin Modern with \LaTeX. Every code sample is
-written for Wick 0.3; diagnostic examples intentionally demonstrate errors.\par
+written for Wick 0.7 and Lantern 1.2; diagnostic examples intentionally
+demonstrate errors.\par
 \vspace{0.6em}
 \noindent
 Copyright \textcopyright{} 2026 The lantern engine authors. Distributed
@@ -144,6 +145,8 @@ text, provided the origin is not misrepresented.\par
 \include{chapters/07-internals}
 \include{chapters/08-design}
 \include{chapters/09-bits-and-buses}
+\include{chapters/10-3ds-and-audio}
+\include{chapters/11-agentic-and-publishing}
 
 % --- appendices -----------------------------------------------------------
 \appendix

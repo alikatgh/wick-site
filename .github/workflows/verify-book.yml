@@ -27,7 +27,7 @@ jobs:
           bash scripts/build-pages.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: wick-0.3-book-review
+          name: wick-0.7-book-review
           path: |
             wick-book.pdf
             wick-book-ja.pdf

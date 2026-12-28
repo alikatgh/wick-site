@@ -52,7 +52,7 @@ one check remains dynamic --- but it is a check, with a precise message, not a
 memory-safety hole.
 
 \paragraph{Element types.} List elements are `num`, `bool`, or `str`. There
-are no lists of lists in v0.3: `list<list<num>>` reports
+are no lists of lists in v0.7: `list<list<num>>` reports
 \texttt{container elements must be num, bool, or str}. The workaround, when
 you genuinely need a grid or a jagged structure, is index arithmetic on a flat
 list, shown at the end of this chapter.
@@ -129,7 +129,7 @@ for i in 0..len(xs) {
 \noindent
 Because the range is end-exclusive and lists are 0-based, `0..len(xs)` visits
 exactly the valid indices, with no off-by-one. There is no `for x in list` in
-v0.3; the index form is the whole story, and it has the advantage that the
+v0.7; the index form is the whole story, and it has the advantage that the
 index `i` is in hand when you need it --- for parallel lists you need it always,
 and for finding-the-nearest problems you need it to return.
 
@@ -199,5 +199,5 @@ fn set(tx: num, ty: num, v: num) {
 This is the same trick you would use in a systems language over a raw buffer,
 and it composes fine with the runtime bounds check: an out-of-range
 `ty * W + tx` is caught exactly as any other out-of-range index. It is more
-verbose than a nested container would be, and it is the honest v0.3 answer
+verbose than a nested container would be, and it is the honest v0.7 answer
 until nested containers arrive.

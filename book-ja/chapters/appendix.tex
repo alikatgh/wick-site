@@ -1,10 +1,11 @@
 \chapter{文法}
 
-以下の EBNF は、構文リファレンスとリファレンスコンパイラのフロントエンドをもとにした wick v0.3 の文法です。終端記号は引用符で囲み、\texttt{\{\ \}} は0回以上の繰り返し、\texttt{[\ ]} は省略可能、\texttt{|} は選択肢の区切りを表します。コメントと空白は字句解析器が扱うため、ここには示していません。式の規則の優先順位は、最も弱い `orExpr` から最も強い `postfix` まで、第3章の表と一致します。
+以下の EBNF は、構文リファレンスとリファレンスコンパイラのフロントエンドをもとにした wick v0.7 の文法です。終端記号は引用符で囲み、\texttt{\{\ \}} は0回以上の繰り返し、\texttt{[\ ]} は省略可能、\texttt{|} は選択肢の区切りを表します。コメントと空白は字句解析器が扱うため、ここには示していません。式の規則の優先順位は、最も弱い `orExpr` から最も強い `postfix` まで、第3章の表と一致します。
 
 \begin{lstlisting}[basicstyle=\ttfamily\small,keywordstyle={}]
 program        = { toplevel } ;
-toplevel       = recordDecl | fnDecl | statement ;
+toplevel       = importStmt | recordDecl | fnDecl | statement ;
+importStmt     = "import" string ;
 recordDecl     = "record" ident "{" field { "," field } "}" ;
 field          = ident ":" scalar ;
 
@@ -16,7 +17,7 @@ block          = "{" { statement } "}" ;
 statement      = letStmt | assign | callStmt | ifStmt | whileStmt
                | forStmt | "break" | "continue" | returnStmt ;
 letStmt        = "let" ident [ ":" type ] "=" expr ;
-assign         = lvalue "=" expr ;
+assign         = lvalue ( "=" | "+=" | "-=" | "*=" | "/=" ) expr ;
 lvalue         = ident [ "[" expr "]" ] [ "." ident ] ;
 callStmt       = call ;
 ifStmt         = "if" expr block { "elif" expr block } [ "else" block ] ;
@@ -146,7 +147,7 @@ wick の診断はすべて \texttt{file:line: message} の形で、エンジン�
 囲むループのないループ制御文。 \\
 \addlinespace
 \texttt{fn declarations can't nest} &
-別の \texttt{fn} の中の \texttt{fn}。v0.3 ではトップレベルのみ。 \\
+別の \texttt{fn} の中の \texttt{fn}。v0.7 ではトップレベルのみ。 \\
 \addlinespace
 \texttt{return outside a function} &
 トップレベルの \texttt{return}。 \\
@@ -211,11 +212,17 @@ wick の診断はすべて \texttt{file:line: message} の形で、エンジン�
 \texttt{pop(xs: list<T>): T?} & 最後を取り除いて返す。空なら \texttt{nil} \\
 \midrule
 \texttt{floor(x: num): num} \enskip \texttt{ceil(x: num): num} & \\
+\texttt{round(x: num): num} \enskip \texttt{sign(x: num): num} & 最近整数、および $-1$・0・1 \\
 \texttt{abs(x: num): num} \enskip \texttt{sqrt(x: num): num} & \\
+\texttt{pow(a: num, b: num): num} & べき乗 \\
 \texttt{min(a: num, b: num): num} \enskip \texttt{max(a, b): num} & \\
-\texttt{sin(x: num): num} \enskip \texttt{cos(x: num): num} & ラジアン \\
-\texttt{atan(y: num, x: num): num} & 二引数の逆正接 \\
-\texttt{pi} & 定数、3.14159\ldots \\
+\texttt{clamp(v, lo, hi): num} \enskip \texttt{lerp(a, b, t): num} & 範囲制限と線形補間 \\
+\texttt{smoothstep(e0, e1, x): num} & 滑らかなエルミート補間 \\
+\texttt{sin(x: num)} \enskip \texttt{cos(x: num)} \enskip \texttt{tan(x: num)} & ラジアン \\
+\texttt{atan(y, x)} \enskip \texttt{atan2(y, x)} & 二引数の逆正接 \\
+\texttt{dist(x0,y0, x1,y1)} \enskip \texttt{dist3(x0,y0,z0, x1,y1,z1)} & 2D・3D ユークリッド距離 \\
+\texttt{wrap\_angle(rad: num): num} & ラジアンを [-pi, pi] へ折り返す \\
+\texttt{pi} \enskip \texttt{tau} & 定数 3.14159\ldots{} と 6.28318\ldots \\
 \midrule
 \texttt{rand(): num} & \texttt{[0, 1)} の一様な値。どこでも同じ列 \\
 \texttt{srand(seed: num)} & 再現可能な実行のためシードを再設定 \\
@@ -275,6 +282,35 @@ wick の診断はすべて \texttt{file:line: message} の形で、エンジン�
 \texttt{lt.gamepad(): bool} \enskip \texttt{lt.rumble(low, high, ms)} & \\
 \texttt{lt.save(name: str, data: str): bool} & バイナリデータを安全に保存 \\
 \texttt{lt.load\_save(name: str): str?} & オプショナル値。読めなければ \texttt{nil} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{3DS GPU、リグ、物理、音源（Lantern 1.2）}} \\
+\texttt{lt.sky(r0,g0,b0, r1,g1,b1)} & 空のグラデーション \\
+\texttt{lt.camera\_oblique(ex,ey,ez,} \texttt{tx,ty,tz, fov, skew)} & 3DS 斜め投影カメラ \\
+\texttt{lt.hemi\_light(dx,dy,dz,} \texttt{sr,sg,sb, gr,gg,gb)} & 太陽光キーと寒色反射光 \\
+\texttt{lt.toon(steps, rim, spec)} & トゥーン階調とフレネル縁光 \\
+\texttt{lt.shadows(enabled: bool)} & 1024$\times$1024 PCF ソフトシャドウ \\
+\texttt{lt.bloom(strength, vignette)} & ACES 調色とブルーム \\
+\texttt{lt.load\_img(path: str): num} & 画像読込＋法線自動生成（不在時 \texttt{-1}） \\
+\texttt{lt.gen\_texture(style, seed,} \texttt{r, g, b): num} & 手続き 256$\times$256 テクスチャ \\
+\texttt{lt.terrain(segs, amp, freq, seed)} & ハイトフィールド地形メッシュ \\
+\texttt{lt.terrain\_splat(m, t0,t1,t2,t3,} \texttt{seed)} & 4層地形スプラット合成 \\
+\texttt{lt.water(x,y,z, w,d, time)} & コースティクス水面 \\
+\texttt{lt.prop(kind: num): num} & 3DS 造形プロップ（0--15） \\
+\texttt{lt.draw\_fx(m, x,y,z, \ldots,} \texttt{ao, wind, glow)} & AO・風揺れ・発光付き描画 \\
+\texttt{lt.draw\_char(kind, x,y,z, yaw,} \texttt{walk, spd, swing, dash, upg, fl)} & 関節勇者・ボスリグ \\
+\texttt{lt.arc3d(x,y,z, r0,r1, a0,a1,} \texttt{r,g,b, a)} & 加算 3D 剣閃アーク \\
+\texttt{lt.phys\_clear()} \enskip \texttt{lt.phys\_box(\ldots)} & 静的固体ボックス衝突 \\
+\texttt{lt.phys\_circle(cx, cz, r)} & 静的固体円柱衝突 \\
+\texttt{lt.phys\_resolve(x, z, r): bool} & 4反復接線スライド解決 \\
+\texttt{lt.phys\_x()} \enskip \texttt{lt.phys\_z()} & 解決済みスライド座標 \\
+\texttt{lt.panel9(x,y,w,h, style)} & 9スライス HUD パネル \\
+\texttt{lt.heart(x,y, state)} & 光沢ルビーハート（0--2） \\
+\texttt{lt.draw\_sprite\_ui(tex, x,y,w,h,a)} & 3$\times$ 高解像度 UI 描画 \\
+\texttt{lt.touch\_down()} \enskip \texttt{lt.touch\_pressed()} & タッチ・マウスボタン状態 \\
+\texttt{lt.touch\_x()} \enskip \texttt{lt.touch\_y()} & 論理 400$\times$240 タッチ座標 \\
+\texttt{lt.pointer\_x()} \enskip \texttt{lt.pointer\_y()} & 論理 400$\times$240 ポインタ座標 \\
+\texttt{lt.tone(freq, dur, wave, vol, sl)} & 24ボイス・オーケストラ音源 \\
+\texttt{lt.sfx(preset, vol=0.35)} & 戦闘・効果音プリセット（0--9） \\
 \end{longtable}
 \endgroup
 
