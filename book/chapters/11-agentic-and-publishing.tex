@@ -1,4 +1,4 @@
-\chapter{Agentic Development and Cross-Platform Publishing}
+\chapter{Agentic Workflow and Publishing}
 
 Wick 0.7 and Lantern 1.2 are designed not only for human programmers, but
 also for autonomous coding agents working alongside you --- Claude Code,
@@ -7,7 +7,7 @@ for humans (static types, explicit `T?` optionals, deterministic `rand()`,
 and fixed-step `check()` assertions) also eliminate hallucinated APIs and
 silent runtime failures when an agent edits a game.
 
-\section{The machine-readable contract (\texttt{llms.txt})}
+\section{The \texttt{llms.txt} contract}
 
 Rather than forcing an agent to guess engine bindings from scattered forum
 posts, the ecosystem publishes a single compact specification at
@@ -43,7 +43,7 @@ Keep total cartridge size compact --- ideally 150 KB to 400 KB (and under
 1 MB) --- so games launch instantaneously in mobile browsers and download
 offline in a fraction of a second inside native Famemu apps.
 
-\section{The \texttt{famemu} CLI and headless verification}
+\section{The \texttt{famemu} CLI and checks}
 
 The zero-dependency Node CLI (`tools/famemu-cli/famemu.mjs` in the Lantern
 repository) closes the inner loop from terminal or CI without opening a

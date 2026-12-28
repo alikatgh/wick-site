@@ -1,4 +1,4 @@
-\chapter{3DS-Class 3D, Physics, and Orchestral Audio}
+\chapter{3DS Graphics, Physics, and Audio}
 
 Classic Lantern renders crisp 400$\times$240 software-rasterised frames that
 run identically everywhere. Starting with Lantern 1.0 and culminating in
@@ -14,7 +14,7 @@ a game calls any 3DS GPU function --- `lt.camera_oblique`, `lt.hemi_light`,
 activates the 1200$\times$720 hardware renderer while keeping your 2D HUD in
 the familiar 400$\times$240 logical coordinate grid.
 
-\section{Oblique camera, lighting, and soft shadows}
+\section{Oblique camera, lighting, and shadows}
 
 Pure top-down cameras show only the tops of heads and roofs. Top-down 3DS
 action-adventures tilt the projection plane forward by 34 to 42 degrees so
@@ -42,7 +42,7 @@ Avoid muddy gray ambient shadows. Pair a warm sunlit key colour
 (`0.26, 0.46, 0.54`), enable `lt.shadows(true)`, and finish with subtle ACES
 filmic bloom so bright stone highlights stay rich without clipping.
 
-\section{Hand-painted assets, normal maps, and terrain}
+\section{Painted assets, normals, and terrain}
 
 Procedural noise alone cannot match brushwork. Pack seamless 256$\times$256
 `.webp`, `.png`, or `.jpg` textures directly inside your `.lant` cartridge
@@ -78,7 +78,7 @@ if t_grass < 0 {
 \end{tabular}
 \end{center}
 
-\section{Sculpted props and articulated character rigs}
+\section{Sculpted props and character rigs}
 
 Raw spheres and cones immediately look like prototypes. Pack custom Wavefront
 `.obj` models via `lt.load_mesh("model.obj")`, use the 16 built-in sculpted
@@ -124,7 +124,7 @@ zone, then resolve any moving actor in one call:
 \end{tabular}
 \end{center}
 
-\section{24-voice orchestral and foley audio}
+\section{24-voice orchestral audio}
 
 Every cartridge can ship external `.wav` clips or run completely asset-free
 on Lantern 1.2's built-in 24-voice, 48 kHz stereo orchestral synthesizer with

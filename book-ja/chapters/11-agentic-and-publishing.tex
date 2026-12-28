@@ -1,12 +1,12 @@
-\chapter{エージェント開発とマルチプラットフォーム公開}
+\chapter{エージェント開発と公開}
 
 Wick 0.7 と Lantern 1.2 は、人間のプログラマだけでなく、Claude Code、Codex、Cursor、Gemini のような自律コーディングエージェントと協働するために設計されています。人間にとって深夜のバグを防ぐ性質（静的な型、明示的な `T?`、決定的な `rand()`、固定刻みの `check()` 表明）は、そのままエージェントによる存在しない API の捏造や静かな実行時クラッシュを防ぎます。
 
-\section{機械可読な仕様契約（\texttt{llms.txt}）}
+\section{\texttt{llms.txt} 仕様契約}
 
 エージェントが断片的な情報からエンジン API を推測しなくて済むよう、エコシステム全体で一つの簡潔な仕様書を \texttt{https://play.famemu.aulenor.com/llms.txt}（ミラー：\texttt{https://famemu.aulenor.com/llms.txt}）に公開しています。この URL をエージェントに渡すだけで、Wick 0.7 の文法、型付き `lt.*` 3D GPU・物理・音源シグネチャ、3DS 造形9原則、`LANTPKG1` パッケージ仕様がすべて揃います。
 
-\section{マルチファイル \texttt{.lant} カートリッジ}
+\section{マルチファイル \texttt{.lant}}
 
 完成したゲームは、CRC-32 検証付きの `LANTPKG1` コンテナ形式による単一の `.lant` バイナリとして出荷します。必要なファイルはすべて一つの可搬アーカイブへ収めます。
 
@@ -28,7 +28,7 @@ Wick 0.7 と Lantern 1.2 は、人間のプログラマだけでなく、Claude 
 \noindent
 カートリッジ全体のサイズは 150 KB から 400 KB 程度（最大 1 MB 未満）に抑えます。モバイルブラウザで即座に起動し、ネイティブ Famemu アプリでも一瞬でオフライン保存できます。
 
-\section{\texttt{famemu} CLI とヘッドレス検証}
+\section{\texttt{famemu} CLI と検証}
 
 依存ライブラリのない Node CLI（Lantern リポジトリの `tools/famemu-cli/famemu.mjs`）を使うと、ブラウザを開かずにターミナルや CI だけで開発ループを完結できます。
 
@@ -58,7 +58,7 @@ famemu publish my-quest.lant \
 \noindent
 `famemu check` はインポートされた全モジュールをコンパイルし、本物の WebAssembly ランタイムで合成入力を与えながら 120 フレームを決定的に実行します。公開前に未初期化やアセット欠落、表明失敗を確実に検出します。
 
-\section{ネイティブおよび Web の Agentic Studio}
+\section{ネイティブ・Web Agentic Studio}
 
 視覚的な作業環境を好む開発者向けに、同じプロジェクト構造と CRC-32 パッケージャを共有する二つのスタジオを用意しています。
 
@@ -78,7 +78,7 @@ famemu publish my-quest.lant \
 }
 \end{lstlisting}
 
-\section{一度書けば、すべての端末で遊べる}
+\section{一度書けば全端末で遊べる}
 
 16:9 の手描きカバーとストア情報とともに1本の `.lant` カートリッジを公開すると、Famemu エコシステム全体へ一斉に配信されます。
 
