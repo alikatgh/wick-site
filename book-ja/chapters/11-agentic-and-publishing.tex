@@ -4,7 +4,7 @@ Wick 0.7 と Lantern 1.2 は、人間のプログラマだけでなく、Claude 
 
 \section{\texttt{llms.txt} 仕様契約}
 
-エージェントが断片的な情報からエンジン API を推測しなくて済むよう、エコシステム全体で一つの簡潔な仕様書を \texttt{https://play.famemu.aulenor.com/llms.txt}（ミラー：\texttt{https://famemu.aulenor.com/llms.txt}）に公開しています。この URL をエージェントに渡すだけで、Wick 0.7 の文法、型付き `lt.*` 3D GPU・物理・音源シグネチャ、3DS 造形9原則、`LANTPKG1` パッケージ仕様がすべて揃います。
+エージェントが断片的な情報からエンジン API を推測しなくて済むよう、エコシステム全体で一つの簡潔な仕様書を公開しています。正本の URL は \texttt{play.famemu.aulenor.com/llms.txt} であり、\texttt{famemu.aulenor.com/llms.txt} にもミラーを置いています。この仕様書をエージェントに渡すだけで、Wick 0.7 の文法、型付き `lt.*` 3D GPU・物理・音源シグネチャ、3DS 造形9原則、`LANTPKG1` パッケージ仕様がすべて揃います。
 
 \section{マルチファイル \texttt{.lant}}
 
@@ -30,7 +30,7 @@ Wick 0.7 と Lantern 1.2 は、人間のプログラマだけでなく、Claude 
 
 \section{\texttt{famemu} CLI と検証}
 
-依存ライブラリのない Node CLI（Lantern リポジトリの `tools/famemu-cli/famemu.mjs`）を使うと、ブラウザを開かずにターミナルや CI だけで開発ループを完結できます。
+Lantern リポジトリの `tools/famemu-cli` にある依存ライブラリのない Node CLI を使うと、ブラウザを開かずにターミナルや CI だけで開発ループを完結できます。
 
 \begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,keywordstyle={}]
 # 1. Scaffold a 3DS-class multi-file Wick 0.7 project
