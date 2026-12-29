@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wick — language reference, examples and the Lantern engine</title><meta name="description" content="Write games in Wick. Run them in Lantern. Get started, look up language and engine APIs, read the book, or download the current release."><link rel="canonical" href="https://wick.aulenor.com/">
+<title>Wick — language reference, examples and the Lantern engine</title><meta name="description" content="Write 3DS-class games in Wick 0.7 and run them in Lantern 1.3. Language reference, Edition 0.7 book, runnable examples, and host APIs."><link rel="canonical" href="https://wick.aulenor.com/">
 <meta property="og:title" content="Wick — language reference, examples and the Lantern engine"><meta property="og:url" content="https://wick.aulenor.com/"><meta property="og:type" content="website">
-<script src="/theme.js"></script><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/style.css?v=plate-1"><link rel="alternate" hreflang="en" href="https://wick.aulenor.com/"><link rel="alternate" hreflang="ja" href="https://wick.aulenor.com/ja/"><link rel="alternate" hreflang="x-default" href="https://wick.aulenor.com/"></head>
+<script src="/theme.js"></script><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/style.css?v=plate-2"><link rel="alternate" hreflang="en" href="https://wick.aulenor.com/"><link rel="alternate" hreflang="ja" href="https://wick.aulenor.com/ja/"><link rel="alternate" hreflang="x-default" href="https://wick.aulenor.com/"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header home-header wrap" data-home-header>
   <div class="masthead">
@@ -23,13 +23,39 @@
     <button class="header-search-close" type="button" data-header-search-close hidden>Close</button>
   </div>
   <nav id="home-navigation" class="header-links" aria-label="Main navigation"><a href="/docs/getting-started/">Get started</a><a href="/docs/">Reference</a><a href="/book/">Book</a><a href="/lantern/">Lantern</a><a href="/docs/changelog/">Changelog</a><a href="https://play.famemu.aulenor.com/modes">Modes ↗</a><a href="https://play.famemu.aulenor.com/studio">Studio ↗</a><a href="https://play.famemu.aulenor.com/">Store ↗</a></nav>
-</header><main id="main" class="wrap">
-<section class="intro" aria-labelledby="intro-title"><div><p class="eyebrow">FAMEMU / WICK 0.7 + LANTERN 1.3</p><h1 id="intro-title">Small language.<br>Playable worlds.</h1>
-<p>Write 3DS-class games in <strong>Wick 0.7</strong> and run them in <a href="/lantern/">Lantern 1.3</a>. One compact, statically typed language powers soft shadows, articulated rigs, physics, and 24-voice audio.</p><p>Build solo or with an agent: inspect changes side-by-side in Studio and run a 120-frame WASM check before you ship.</p>
-<p class="start"><a class="button" href="https://play.famemu.aulenor.com/studio">Open Wick Studio <span aria-hidden="true">↗</span></a><a href="/docs/agentic/">Agentic Guide →</a><a href="/book/">Read the Book</a></p>
-<p class="availability">Resources: <a href="https://play.famemu.aulenor.com/llms.txt">llms.txt Spec ↗</a> · <a href="/docs/changelog/">Changelog</a> · <a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a> · <a href="https://marketplace.visualstudio.com/items?itemName=albertn.wick-language">VS Code Extension ↗</a></p></div><figure class="example">
-      <figcaption><span>main.wick</span><span>Lantern 1.3 · 3DS Shrine Scene</span></figcaption>
-      <pre tabindex="0" data-wick-studio-ready="1" aria-label="Wick 3DS shrine scene example"><code><span class="kw">let</span> shrine = lt.prop(<span class="num">14</span>)
+</header>
+<main id="main" class="wrap wp-main">
+
+  <!-- PLATE 01: LANGUAGE SPECIFICATION & RUNNABLE SCENE -->
+  <section class="wp-plate" aria-labelledby="intro-title">
+    <div class="wp-plate-head">
+      <span>LANG-01 // WICK 0.7 · LANTERN 1.3</span>
+      <span>TYPED GAME SCRIPTING · 1200×720 WEBGL2 HOST</span>
+    </div>
+    <div class="wp-split wp-hero-split">
+      <div class="wp-cell wp-hero-copy">
+        <h1 id="intro-title">Typed game scripting.<br>One 3DS host.</h1>
+        <p class="wp-lead">Write 3DS-class games in <strong>Wick 0.7</strong> and run them in <a href="/lantern/">Lantern 1.3</a>: multi-file <code>import</code>, PCF soft shadows, articulated rigs, solid sliding physics, and a 24-voice 48 kHz synth.</p>
+        <p class="wp-muted">Edit solo or review agent patches side-by-side in Wick Studio, then run a deterministic 120-frame WASM check before packaging a <code>.lant</code> cartridge.</p>
+        <div class="wp-actions">
+          <a class="button" href="https://play.famemu.aulenor.com/studio">Open Wick Studio <span aria-hidden="true">↗</span></a>
+          <a class="wp-link-rule" href="/book/">Read Edition 0.7 Book →</a>
+          <a class="wp-link-rule" href="/docs/agentic/">Agentic Guide →</a>
+        </div>
+        <div class="wp-meta-links">
+          <a href="https://play.famemu.aulenor.com/llms.txt">llms.txt Spec ↗</a>
+          <a href="/docs/changelog/">Changelog</a>
+          <a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a>
+          <a href="https://marketplace.visualstudio.com/items?itemName=albertn.wick-language">VS Code Extension ↗</a>
+        </div>
+      </div>
+
+      <figure class="wp-cell wp-code-pane">
+        <figcaption class="wp-code-head">
+          <span>MAIN.WICK</span>
+          <span>LANTERN 1.3 · 3DS SHRINE SCENE</span>
+        </figcaption>
+        <pre tabindex="0" data-wick-studio-ready="1" aria-label="Wick 3DS shrine scene example"><code><span class="kw">let</span> shrine = lt.prop(<span class="num">14</span>)
 <span class="kw">let</span> t = <span class="num">0.0</span>
 
 <span class="kw">fn</span> update(dt: <span class="type">num</span>) {
@@ -45,11 +71,111 @@
   lt.draw_char(<span class="num">0</span>, sin(t) * <span class="num">2</span>, <span class="num">0</span>, <span class="num">2</span>, t, t * <span class="num">4</span>,
                <span class="num">0.8</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>)
 }</code></pre>
-      <p><a href="https://play.famemu.aulenor.com/studio#wick=bGV0IHNocmluZSA9IGx0LnByb3AoMTQpCmxldCB0ID0gMC4wCgpmbiB1cGRhdGUoZHQ6IG51bSkgewogIHQgKz0gZHQKfQoKZm4gZHJhdygpIHsKICBsdC5zaGFkb3dzKHRydWUpCiAgbHQuc2t5KDAuMTQsIDAuMzYsIDAuNTIsIDAuOTQsIDAuNzYsIDAuNDgpCiAgbHQuY2FtZXJhX29ibGlxdWUoMCwgNiwgNywgMCwgMC44LCAwLCA0NCwgMzQpCiAgbHQuZHJhd19tZXNoKHNocmluZSwgMCwgMCwgMCwgMCwgdCwgMCwgMSwgMSwgMSwKICAgICAgICAgICAgICAgMC45NSwgMC43OCwgMC40MikKICBsdC5kcmF3X2NoYXIoMCwgc2luKHQpICogMiwgMCwgMiwgdCwgdCAqIDQsCiAgICAgICAgICAgICAgIDAuOCwgMCwgMCwgMCwgMCkKfQo">Run in Wick Studio ↗</a><a href="/docs/getting-started/#run-your-first-program">Walkthrough</a><a href="/examples/first-game/main.wick" download>Starter .wick</a><a href="/docs/engine-api/">Engine API</a></p>
-    </figure></section>
-<aside class="release" aria-label="Latest release"><strong>29 December 2026</strong><p><a href="https://famemu.aulenor.com/blog/vale-of-embers-5-0/">Vale of Embers 5.0 &amp; Visual Mode Maker</a> — Dual-realm 3DS campaign, 2–4P online, and Wick 0.7 Mode Hooks live on Famemu Play 2.4. <a href="/docs/changelog/">Wick Changelog →</a></p><a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a><a href="https://play.famemu.aulenor.com/play/vale-of-embers">Play Vale 5.0 ↗</a></aside><section class="game-feature" aria-labelledby="game-title"><div><p class="eyebrow">Made with Wick + Lantern</p><h2 id="game-title">Learn from a game<br>you can actually play.</h2><p>Keep the courtyard lamps lit in Kora Night. Play a round, then open its project in Studio to explore the rules, lighting, and game loop.</p><a href="https://play.famemu.aulenor.com/game/kora-night">Play or remix Kora Night ↗</a></div><figure><a href="https://play.famemu.aulenor.com/game/kora-night"><img src="/tour/kora-night-play.webp" alt="Kora Night gameplay in a lantern-lit courtyard" width="1200" height="720" loading="lazy"></a><figcaption>Kora Night — gameplay captured from the running game.</figcaption></figure></section>
-<div class="desk"><section aria-labelledby="reference-title"><h2 id="reference-title">Language reference</h2><p class="section-lead">Look up a rule, type or function while you write.</p>
-<dl class="reference-list"><div><dt><a href="/docs/syntax/">Syntax &amp; control flow</a></dt><dd><code>let</code>, <code>fn</code>, <code>if</code>, loops</dd></div><div><dt><a href="/docs/types/">Types &amp; optionals</a></dt><dd><code>num</code>, <code>str?</code>, <code>??</code>, narrowing</dd></div><div><dt><a href="/docs/records/">Records</a> &amp; <a href="/docs/collections/">collections</a></dt><dd>Named fields, lists and maps</dd></div><div><dt><a href="/docs/builtins/">Built-in functions</a></dt><dd>Numbers, strings, randomness, assertions</dd></div><div><dt><a href="/docs/bits/">Bits, bytes &amp; words</a></dt><dd><code>bit_*</code>, <code>u8</code>, <code>u16</code>, <code>hex</code></dd></div><div><dt><a href="/docs/errors/">Compiler &amp; runtime errors</a></dt><dd>Messages, causes and corrections</dd></div></dl><p class="section-link"><a href="/docs/">Complete reference →</a></p></section>
-<aside class="learning" aria-labelledby="learn-title"><h2 id="learn-title">Learn by building</h2><article><h3><a href="/docs/getting-started/">Your first program</a></h3><p>Install the host, run a moving square, then change it while it runs.</p></article><article><h3><a href="/book/">The Wick Book</a></h3><p>A guided path through the language, engine and compiler.</p><a href="/wick-book.pdf">Download edition 0.7 (PDF)</a></article><article><h3><a href="/lantern/#examples">Example games</a></h3><p>Explore Wick Lab, Lantern Night and the Bit Lab register workbench.</p></article></aside></div>
-<section class="engine-strip" aria-labelledby="engine-title"><div><p class="eyebrow">The host for your game</p><h2 id="engine-title"><a href="/lantern/">Lantern engine</a></h2><p>Meshes, sprites, sound, input and saves. One game folder, a frame callback, and a typed <code>lt.*</code> API.</p></div><nav aria-label="Lantern resources"><a href="/lantern/#build-from-source">Build &amp; run</a><a href="/docs/engine-api/">Engine API</a><a href="/lantern/#package-a-game">Package a game</a><a href="/lantern/#platforms">Platforms &amp; limits</a></nav></section>
-</main><footer class="site-footer wrap"><p>Wick 0.7 · Lantern 1.3 · <a href="https://github.com/alikatgh/lantern/blob/main/LICENSE">zlib license</a></p><nav aria-label="Footer"><a href="https://play.famemu.aulenor.com/">Game Store ↗</a><a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a><a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a><a href="https://famemu.aulenor.com/docs/">Famemu Docs ↗</a><a href="/docs/limits/">Language limits</a><a href="https://famemu.aulenor.com">Famemu</a></nav></footer></body></html>
+        <div class="wp-code-foot">
+          <a class="wp-run-link" href="https://play.famemu.aulenor.com/studio#wick=bGV0IHNocmluZSA9IGx0LnByb3AoMTQpCmxldCB0ID0gMC4wCgpmbiB1cGRhdGUoZHQ6IG51bSkgewogIHQgKz0gZHQKfQoKZm4gZHJhdygpIHsKICBsdC5zaGFkb3dzKHRydWUpCiAgbHQuc2t5KDAuMTQsIDAuMzYsIDAuNTIsIDAuOTQsIDAuNzYsIDAuNDgpCiAgbHQuY2FtZXJhX29ibGlxdWUoMCwgNiwgNywgMCwgMC44LCAwLCA0NCwgMzQpCiAgbHQuZHJhd19tZXNoKHNocmluZSwgMCwgMCwgMCwgMCwgdCwgMCwgMSwgMSwgMSwKICAgICAgICAgICAgICAgMC45NSwgMC43OCwgMC40MikKICBsdC5kcmF3X2NoYXIoMCwgc2luKHQpICogMiwgMCwgMiwgdCwgdCAqIDQsCiAgICAgICAgICAgICAgIDAuOCwgMCwgMCwgMCwgMCkKfQo">Run in Wick Studio ↗</a>
+          <a href="/docs/getting-started/#run-your-first-program">Walkthrough</a>
+          <a href="/examples/first-game/main.wick" download>Starter .wick</a>
+          <a href="/docs/engine-api/">Engine API</a>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PLATE 02: LATEST RELEASE TICKER & PLAYABLE REFERENCE -->
+  <section class="wp-plate" aria-labelledby="game-title">
+    <div class="wp-plate-head">
+      <span>REL-02 // RELEASE &amp; PLAYABLE REFERENCE — KORA NIGHT</span>
+      <span>2026.12.29 · FAMEMU PLAY 2.4</span>
+    </div>
+    <div class="wp-ticker" aria-label="Latest release">
+      <strong>2026.12.29</strong>
+      <p><a href="https://famemu.aulenor.com/blog/vale-of-embers-5-0/">Vale of Embers 5.0 &amp; Visual Mode Maker</a> — Dual-realm 3DS campaign, 2–4P online rooms, and Wick 0.7 Mode Hooks live on Famemu Play 2.4.</p>
+      <div class="wp-ticker-links">
+        <a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a>
+        <a href="https://play.famemu.aulenor.com/play/vale-of-embers">Play Vale 5.0 ↗</a>
+      </div>
+    </div>
+    <div class="wp-split wp-feature-split">
+      <div class="wp-cell">
+        <div class="wp-code-row"><span>REFERENCE CARTRIDGE</span><span>.LANT · 1200×720</span></div>
+        <h2 id="game-title">Inspect a complete playable game.</h2>
+        <p class="wp-muted">Keep four butter lamps lit across three Himalayan watches in <strong>Kora Night 4.0</strong>. Play a round in the browser, then open the full project in Studio to read its lighting, timers, and frame loop.</p>
+        <ul class="wp-ledger">
+          <li><a href="https://play.famemu.aulenor.com/game/kora-night"><span>Play or remix Kora Night in Studio</span><span>play.famemu ↗</span></a></li>
+          <li><a href="/tour/"><span>Interactive Language Tour</span><span>/tour/ →</span></a></li>
+          <li><a href="/docs/changelog/"><span>Wick 0.2 → 0.7 Changelog</span><span>/docs/changelog/ →</span></a></li>
+        </ul>
+      </div>
+      <figure class="wp-cell wp-media-cell">
+        <a href="https://play.famemu.aulenor.com/game/kora-night"><img src="/tour/kora-night-play.webp" alt="Kora Night gameplay in a lantern-lit courtyard" width="1200" height="720" loading="lazy"></a>
+        <figcaption><span>CAPTURE // KORA NIGHT 4.0</span><span>1200 × 720 WEBGL2</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PLATE 03: LANGUAGE REFERENCE MATRIX & EDITION 0.7 BOOK -->
+  <section class="wp-plate" aria-labelledby="reference-title">
+    <div class="wp-plate-head">
+      <span id="reference-title">REF-03 // LANGUAGE SPECIFICATION &amp; EDITION 0.7 BOOK</span>
+      <span>6 CORE MANUALS · 11 CHAPTERS + 3 APPENDICES</span>
+    </div>
+    <div class="wp-split wp-ref-split">
+      <div class="wp-cell">
+        <div class="wp-code-row"><span>LANGUAGE REFERENCE</span><span>WICK 0.7</span></div>
+        <table class="wp-ref-table">
+          <thead>
+            <tr>
+              <th scope="col">Manual Section</th>
+              <th scope="col">Primitives &amp; Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/docs/syntax/">Syntax &amp; control flow</a></td><td><code>let</code>, <code>fn</code>, <code>if</code>, loops</td></tr>
+            <tr><td><a href="/docs/types/">Types &amp; optionals</a></td><td><code>num</code>, <code>str?</code>, <code>??</code>, narrowing</td></tr>
+            <tr><td><a href="/docs/records/">Records</a> &amp; <a href="/docs/collections/">collections</a></td><td>Named fields, lists, maps</td></tr>
+            <tr><td><a href="/docs/builtins/">Built-in functions</a></td><td>Math, strings, randomness, assertions</td></tr>
+            <tr><td><a href="/docs/bits/">Bits, bytes &amp; words</a></td><td><code>bit_*</code>, <code>u8</code>, <code>u16</code>, <code>hex</code></td></tr>
+            <tr><td><a href="/docs/errors/">Compiler &amp; runtime errors</a></td><td>Diagnostics, causes, corrections</td></tr>
+          </tbody>
+        </table>
+        <p class="wp-table-foot"><a href="/docs/">Open Complete Language Reference →</a></p>
+      </div>
+
+      <div class="wp-cell">
+        <div class="wp-code-row"><span>EDITION 0.7 GUIDES</span><span>BOOK · EXAMPLES · PDF</span></div>
+        <h2 id="learn-title">Learn by building</h2>
+        <p class="wp-muted">Start from a working loop, read the 11-chapter reference book, or study runnable cartridges in Studio.</p>
+        <ul class="wp-ledger">
+          <li><a href="/docs/getting-started/"><span>Your first program — host &amp; hot reload</span><span>Guide →</span></a></li>
+          <li><a href="/book/"><span>The Wick Book — 11 chapters online</span><span>Read →</span></a></li>
+          <li><a href="/wick-book.pdf"><span>The Wick Book — Edition 0.7 PDF</span><span>Download PDF ↓</span></a></li>
+          <li><a href="/lantern/#examples"><span>Example games — Wick Lab, Lantern Night, Bit Lab</span><span>Examples →</span></a></li>
+          <li><a href="/docs/limits/"><span>Language limits &amp; deterministic bounds</span><span>Spec →</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 04: LANTERN 1.3 RUNTIME HOST -->
+  <section class="wp-plate" aria-labelledby="engine-title">
+    <div class="wp-plate-head">
+      <span>HOST-04 // LANTERN 1.3 RUNTIME HOST</span>
+      <span>NATIVE + WASM · ONE .LANT CARTRIDGE</span>
+    </div>
+    <div class="wp-split wp-host-split">
+      <div class="wp-cell">
+        <div class="wp-code-row"><span>TYPED HOST API</span><span>LT.*</span></div>
+        <h2 id="engine-title"><a href="/lantern/">Lantern 1.3 engine</a></h2>
+        <p class="wp-muted">3D meshes, PCF shadows, sprites, 24-voice audio, input, and portable <code>.famsave</code> slots. One game folder, one frame callback, and a typed <code>lt.*</code> API across web, iOS, macOS, and Android.</p>
+      </div>
+      <nav class="wp-host-grid" aria-label="Lantern resources">
+        <a href="/lantern/#build-from-source"><span>01 · BUILD</span><strong>Build &amp; run →</strong></a>
+        <a href="/docs/engine-api/"><span>02 · API</span><strong>Engine API →</strong></a>
+        <a href="/lantern/#package-a-game"><span>03 · SHIP</span><strong>Package a game →</strong></a>
+        <a href="/lantern/#platforms"><span>04 · SPEC</span><strong>Platforms &amp; limits →</strong></a>
+      </nav>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer wrap"><p>Wick 0.7 · Lantern 1.3 · <a href="https://github.com/alikatgh/lantern/blob/main/LICENSE">zlib license</a></p><nav aria-label="Footer"><a href="https://play.famemu.aulenor.com/">Game Store ↗</a><a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a><a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a><a href="https://famemu.aulenor.com/docs/">Famemu Docs ↗</a><a href="/docs/limits/">Language limits</a><a href="https://famemu.aulenor.com">Famemu</a></nav></footer></body></html>
