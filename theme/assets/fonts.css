@@ -1,1 +1,6 @@
-/* Apple native system typography (SF Pro + SF Mono) — zero external font downloads */
+@font-face{font-family:"Google Sans Flex";src:url("fonts/google-sans-flex.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url("fonts/mona-sans.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("fonts/source-sans-pro-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("fonts/source-sans-pro-bold.woff") format("woff");font-style:normal;font-weight:600 900;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("fonts/source-sans-pro-italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
