@@ -30,18 +30,24 @@
 <p class="start"><a class="button" href="https://play.famemu.aulenor.com/studio">Agentic Studio を開く <span aria-hidden="true">↗</span></a><a href="/ja/docs/agentic/">エージェント開発ガイド →</a><a href="/ja/docs/changelog/">変更履歴（0.2 → 0.7）</a></p>
 <p class="availability">AI エージェント向け：<a href="https://play.famemu.aulenor.com/llms.txt">llms.txt 仕様 ↗</a> · <a href="/ja/docs/blog/2026-12-27-wick-0.7-agentic-3ds/">Wick 0.7 リリース記事</a> · <a href="https://play.famemu.aulenor.com/developers">開発者ポータル ↗</a></p>
 <p class="availability"><a href="https://marketplace.visualstudio.com/items?itemName=albertn.wick-language">VS Code 用の Wick Language</a> では、シンタックスハイライトとスニペットを利用できます。</p></div><figure class="example">
-      <figcaption><span>main.wick</span><span>移動する正方形</span></figcaption>
-      <pre tabindex="0" data-wick-studio-ready="1" aria-label="Wick で正方形を動かすサンプル"><code><span class="kw">let</span> x = <span class="num">0</span>
+      <figcaption><span>main.wick</span><span>Lantern 1.3 · 3DS 神殿シーン</span></figcaption>
+      <pre tabindex="0" data-wick-studio-ready="1" aria-label="Wick 3DS 神殿シーンのサンプル"><code><span class="kw">let</span> shrine = lt.prop(<span class="num">14</span>)
+<span class="kw">let</span> t = <span class="num">0.0</span>
 
 <span class="kw">fn</span> update(dt: <span class="type">num</span>) {
-  x = (x + <span class="num">40</span> * dt) % <span class="num">400</span>
+  t += dt
 }
 
 <span class="kw">fn</span> draw() {
-  lt.clear(<span class="num">0.1</span>, <span class="num">0.1</span>, <span class="num">0.2</span>)
-  lt.rect(x, <span class="num">100</span>, <span class="num">16</span>, <span class="num">16</span>, <span class="num">1</span>, <span class="num">0.8</span>, <span class="num">0.2</span>, <span class="num">1</span>)
+  lt.shadows(<span class="kw">true</span>)
+  lt.sky(<span class="num">0.14</span>, <span class="num">0.36</span>, <span class="num">0.52</span>, <span class="num">0.94</span>, <span class="num">0.76</span>, <span class="num">0.48</span>)
+  lt.camera_oblique(<span class="num">0</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">0</span>, <span class="num">0.8</span>, <span class="num">0</span>, <span class="num">44</span>, <span class="num">34</span>)
+  lt.draw_mesh(shrine, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, t, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>,
+               <span class="num">0.95</span>, <span class="num">0.78</span>, <span class="num">0.42</span>)
+  lt.draw_char(<span class="num">0</span>, sin(t) * <span class="num">2</span>, <span class="num">0</span>, <span class="num">2</span>, t, t * <span class="num">4</span>,
+               <span class="num">0.8</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>)
 }</code></pre>
-      <p><a href="https://play.famemu.aulenor.com/studio#wick=bGV0IHggPSAwCgpmbiB1cGRhdGUoZHQ6IG51bSkgewogIHggPSAoeCArIDQwICogZHQpICUgNDAwCn0KCmZuIGRyYXcoKSB7CiAgbHQuY2xlYXIoMC4xLCAwLjEsIDAuMikKICBsdC5yZWN0KHgsIDEwMCwgMTYsIDE2LCAxLCAwLjgsIDAuMiwgMSkKfQo">このサンプルを実行</a> · <a href="/ja/docs/getting-started/#run-your-first-program">解説</a> · <a href="/examples/first-game/main.wick" download>main.wick をダウンロード</a> · <a href="/ja/docs/engine-api/">エンジン API</a></p>
+      <p><a href="https://play.famemu.aulenor.com/studio#wick=bGV0IHNocmluZSA9IGx0LnByb3AoMTQpCmxldCB0ID0gMC4wCgpmbiB1cGRhdGUoZHQ6IG51bSkgewogIHQgKz0gZHQKfQoKZm4gZHJhdygpIHsKICBsdC5zaGFkb3dzKHRydWUpCiAgbHQuc2t5KDAuMTQsIDAuMzYsIDAuNTIsIDAuOTQsIDAuNzYsIDAuNDgpCiAgbHQuY2FtZXJhX29ibGlxdWUoMCwgNiwgNywgMCwgMC44LCAwLCA0NCwgMzQpCiAgbHQuZHJhd19tZXNoKHNocmluZSwgMCwgMCwgMCwgMCwgdCwgMCwgMSwgMSwgMSwKICAgICAgICAgICAgICAgMC45NSwgMC43OCwgMC40MikKICBsdC5kcmF3X2NoYXIoMCwgc2luKHQpICogMiwgMCwgMiwgdCwgdCAqIDQsCiAgICAgICAgICAgICAgIDAuOCwgMCwgMCwgMCwgMCkKfQo">Wick Studio で実行 ↗</a><a href="/ja/docs/getting-started/#run-your-first-program">解説</a><a href="/examples/first-game/main.wick" download>main.wick</a><a href="/ja/docs/engine-api/">エンジン API</a></p>
     </figure></section>
 <aside class="release" aria-label="最新リリース"><strong>2026 年 12 月 29 日</strong><p><a href="/ja/docs/blog/2026-12-29-studio-workflow/">ゲーム制作の反復を、もっと確かに</a> — Famemu Play 2.0 に CodeMirror エディタ、変更案の確認、元に戻す操作、120 フレームのチェック。<a href="/ja/docs/changelog/">変更履歴 →</a></p><a href="https://play.famemu.aulenor.com/studio">Studio を開く ↗</a><a href="https://play.famemu.aulenor.com/play/vale-of-embers">Vale of Embers を遊ぶ ↗</a></aside><section class="game-feature" aria-labelledby="game-title"><div><p class="eyebrow">Wick + Lantern で制作</p><h2 id="game-title">遊べるゲームから、<br>作り方を学ぼう。</h2><p>Kora Night の中庭で、ランプの炎を守りましょう。ひと遊びしたら Studio でプロジェクトを開き、ルールや光の表現、ゲームループを調べられます。</p><a href="https://play.famemu.aulenor.com/game/kora-night">Kora Night を遊ぶ・改造する ↗</a></div><figure><a href="https://play.famemu.aulenor.com/game/kora-night"><img src="/tour/kora-night-play.webp" alt="ランプに照らされた中庭での Kora Night のプレイ画面" width="1200" height="720" loading="lazy"></a><figcaption>Kora Night — 実際のゲームのプレイ画面。</figcaption></figure></section>
 <div class="desk"><section aria-labelledby="reference-title"><h2 id="reference-title">言語リファレンス</h2><p class="section-lead">書きながら、規則、型、関数を調べられます。</p>
