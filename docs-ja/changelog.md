@@ -4,6 +4,19 @@
 
 ---
 
+## Wick 0.8 / Lantern 1.3 ＆ 1.4 — 2026 年 12 月 29 日 { #wick-08-lantern-14 }
+
+**本物の 3D モーションコア、24 ボーン GPU スキニング ＆ ポータブル C++ WASM 拡張**
+
+- **エンジン（`Lantern 1.3 モーションコア`）**: ワールド座標フットロック、2 ボーン脚 IK＋足首ピッチ、骨盤横移動・ロール、2 段結合クロス物理、その場ピボットステップ、視線追従（`lt.actor_look`）、ヒットストップ＆衝撃リコイル（`lt.actor_impulse`）を備えた 40 フローティング決定論モーションコアと 1200×720 ネイティブ macOS/iOS 描画を追加。
+- **エンジン（`Lantern 1.4 GPU スキニング`）**: 最大 24 ボーンのデータ駆動スケルトン（`lt.skel_*`）と WebGL2 GPU / ネイティブ CPU スキニングを実装。
+- **言語（`Wick 0.8 C++ 拡張`）**: 型安全 `extern "module.wasm" { fn ... }`、`lt.ext_available`、App Store 準拠の JIT 不使用 WebAssembly MVP 実行器、静的 C ABI 登録（`lt_register_module`）、および `famemu ext` ビルドツールを追加。
+- **公式タイトル＆Studio**: **Vale of Embers 5.2**（同梱 `locomotion.wasm` で揺れる 5 ボーン GPU スキニング旗）・**Kora Night 4.4**・**WickLab 3D 3.3** と Wick Studio テンプレートを更新。
+
+[Wick 0.8 ＆ Lantern 1.3/1.4：本物の 3D モーションコア、24 ボーン GPU スキニング ＆ ポータブル C++ 拡張](blog/2026-12-29-wick-0.8-motion-and-cpp-extensions.md)
+
+---
+
 ## Studio ワークフロー更新 — 29 December 2026
 
 Famemu Play 2.0：CodeMirror エディタ、変更案の確認、元に戻す操作、120 フレームのプレビューチェック。CLI ではキーなしでローカルの公開計画を作成できます。計画の作成は公開ではなく、ネイティブアプリの配布や一般向け公開機能の提供を意味しません。

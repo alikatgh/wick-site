@@ -4,6 +4,19 @@ Complete release history for the **Wick** programming language and the **Lantern
 
 ---
 
+## Wick 0.8 / Lantern 1.3 & 1.4 — 29 December 2026
+
+**Genuine 3D Motion Core, 24-Bone GPU Skinning & Portable C++ WASM Extensions**
+
+- **Engine (`Lantern 1.3 Motion Core`)**: Added persistent 40-float biomechanical character solver (`lt.actor_*`) with world-space foot locking, 2-bone analytical leg IK + ankle pitch, pelvis lateral weight-shift & Trendelenburg hip roll, 2-stage coupled cloth chain, turn-in-place pivot stepping, stop-deceleration brace, gaze tracking (`lt.actor_look`), combat hitstop/recoil (`lt.actor_impulse`), and 1200×720 sculpted native macOS/iOS renderer parity.
+- **Engine (`Lantern 1.4 Skeleton Skinning`)**: Added up to 24-bone data-driven skeletal hierarchies (`lt.skel_*`) with WebGL2 GPU Linear-Blend Skinning (shadows + PICA200 toon shading) and CPU skinning on native software targets.
+- **Language (`Wick 0.8 Extensibility`)**: Added typed `extern "module.wasm" { fn ... }` blocks, `lt.ext_available(mod, fn)`, zero-JIT App-Store-safe WebAssembly MVP executor (140/140 native runtime checks passing), static native C ABI registration (`lt_register_module`), and `famemu ext` C++→WASM compiler.
+- **Games & Studio**: Upgraded **Vale of Embers 5.2** (with bundled `locomotion.wasm` driving 5-bone GPU-skinned temple banners), **Kora Night 4.4**, **WickLab 3D 3.3**, and added the **Motion Core 1.4 + Skinned Banner** Studio starter template.
+
+[Wick 0.8 & Lantern 1.3/1.4: Genuine 3D Motion Core, 24-Bone GPU Skinning & Portable C++ WASM Extensions](blog/2026-12-29-wick-0.8-motion-and-cpp-extensions.md)
+
+---
+
 ## Studio workflow update — 29 December 2026
 
 Famemu Play 2.0: CodeMirror editing, reviewable proposed changes, undo, and 120-frame preview checks. The CLI prepares an offline release plan without publishing or requiring a key. Browser development features do not establish native app distribution or public publishing availability.

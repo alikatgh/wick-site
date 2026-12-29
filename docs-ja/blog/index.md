@@ -1,5 +1,6 @@
 # Wick ブログ { #the-wick-blog }
 
+- [Wick 0.8 ＆ Lantern 1.3/1.4：本物の 3D モーションコア、24 ボーン GPU スキニング ＆ ポータブル C++ 拡張](2026-12-29-wick-0.8-motion-and-cpp-extensions.md) — 2026-12-29
 - [Wick 0.7 / Lantern 1.2：ゲーム制作の反復を、もっと確かに](2026-12-29-studio-workflow.md) — 2026-12-29
 
 - [Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界、エージェント統合スタジオ、Steam 準拠の公開基盤](2026-12-27-wick-0.7-agentic-3ds.md) — 2026 年 12 月 27 日
@@ -22,6 +23,7 @@ Wick は、実際のゲームで機能が必要になったときだけ成長し
 
 | 日付 | タイトル |
 |---|---|
+| 2026-12-29 | [Wick 0.8 ＆ Lantern 1.3/1.4：本物の 3D モーションコア、24 ボーン GPU スキニング ＆ ポータブル C++ 拡張](2026-12-29-wick-0.8-motion-and-cpp-extensions.md) |
 | 2026-12-27 | [Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界、エージェント統合スタジオ、Steam 準拠の公開基盤](2026-12-27-wick-0.7-agentic-3ds.md) |
 | 2026-10-17 | [Lanternの接地スプライトとフレームテレメトリ](2026-10-17-agentic-2d-primitives.md) |
 | 2026-10-06 | [Wick 0.3: ビットを使って作る](2026-10-06-release-0.3.md) |

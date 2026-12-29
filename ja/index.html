@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wick — 言語リファレンス、サンプル、Lantern エンジン</title><meta name="description" content="Wick 0.7 で 3DS クラスのゲームを書き、Lantern 1.3 で実行。言語リファレンス、0.7 版書籍、サンプル、エンジン API をご案内します。"><link rel="canonical" href="https://wick.aulenor.com/ja/">
+<title>Wick — 言語リファレンス、サンプル、Lantern エンジン</title><meta name="description" content="Wick 0.8（ポータブル C++ WASM 拡張対応）で 3DS 級ゲームを書き、Lantern 1.4（モーションコア IK・24 ボーン GPU スキニング）で実行。"><link rel="canonical" href="https://wick.aulenor.com/ja/">
 <meta property="og:title" content="Wick — 言語リファレンス、サンプル、Lantern エンジン"><meta property="og:url" content="https://wick.aulenor.com/ja/"><meta property="og:type" content="website">
 <script src="/theme.js"></script><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/style.css?v=plate-2"><link rel="alternate" hreflang="en" href="https://wick.aulenor.com/"><link rel="alternate" hreflang="ja" href="https://wick.aulenor.com/ja/"><link rel="alternate" hreflang="x-default" href="https://wick.aulenor.com/"></head>
 <body><a class="skip" href="#main">本文へ移動</a>
 <header class="site-header home-header wrap" data-home-header>
   <div class="masthead">
-    <a class="brand" href="/ja/" aria-label="Wick ホーム">wick<span class="version">0.7</span></a>
-    <span class="site-context">言語と Lantern 1.3 エンジン</span>
+    <a class="brand" href="/ja/" aria-label="Wick ホーム">wick<span class="version">0.8</span></a>
+    <span class="site-context">言語と Lantern 1.4 エンジン</span>
     <div class="header-actions">
       <button class="header-icon-button" type="button" data-header-search-toggle aria-label="Wick ドキュメントを検索" aria-controls="home-search" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
       <button class="header-menu-toggle" type="button" data-header-menu-toggle aria-controls="home-navigation" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>メニュー</span></button>
@@ -29,13 +29,13 @@
   <!-- PLATE 01: LANGUAGE SPECIFICATION & RUNNABLE SCENE -->
   <section class="wp-plate" aria-labelledby="intro-title">
     <div class="wp-plate-head">
-      <span>LANG-01 // WICK 0.7 · LANTERN 1.3</span>
-      <span>型付きゲーム言語 · 1200×720 WEBGL2 ホスト</span>
+      <span>LANG-01 // WICK 0.8 · LANTERN 1.4</span>
+      <span>型付きゲーム言語 · モーションコア IK · C++ WASM 拡張</span>
     </div>
     <div class="wp-split wp-hero-split">
       <div class="wp-cell wp-hero-copy">
         <h1 id="intro-title">型付きゲーム言語。<br>ひとつの 3DS ホスト。</h1>
-        <p class="wp-lead"><strong>Wick 0.7</strong> で 3DS クラスのゲームを書き、<a href="/ja/lantern/">Lantern 1.3</a> で実行。マルチファイル <code>import</code>、PCF ソフトシャドウ、関節リグ、滑らかな衝突物理、24 ボイス 48 kHz 音源を備えています。</p>
+        <p class="wp-lead"><strong>Wick 0.8</strong> で 3DS クラスのゲームを書き、<a href="/ja/lantern/">Lantern 1.4</a> で実行。40 フローティング脚 IK モーションコア、24 ボーン GPU スキニング、App Store 準拠の C++ WASM <code>extern</code> 拡張を備えています。</p>
         <p class="wp-muted">Wick Studio でエージェントの変更案を差分確認し、120 フレームの決定論 WASM テストを通して <code>.lant</code> カートリッジを生成できます。</p>
         <div class="wp-actions">
           <a class="button" href="https://play.famemu.aulenor.com/studio">Wick Studio を開く <span aria-hidden="true">↗</span></a>

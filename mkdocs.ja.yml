@@ -48,6 +48,7 @@ nav:
 - 制限と機能台帳: limits.md
 - ブログ:
   - blog/index.md
+  - '2026-12-29 · Wick 0.8 ＆ Lantern 1.4：モーションコア・GPU スキニング ＆ C++ 拡張': blog/2026-12-29-wick-0.8-motion-and-cpp-extensions.md
   - '2026-12-29 · Studio workflow update': blog/2026-12-29-studio-workflow.md
   - '2026-12-27 · Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界・エージェント統合スタジオ・Steam 準拠公開': blog/2026-12-27-wick-0.7-agentic-3ds.md
   - '2026-10-17 · Lanternの接地スプライトとフレームテレメトリ': blog/2026-10-17-agentic-2d-primitives.md

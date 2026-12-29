@@ -1,5 +1,6 @@
 # The wick blog
 
+- [Wick 0.8 & Lantern 1.3/1.4: Genuine 3D Motion Core, 24-Bone GPU Skinning & Portable C++ WASM Extensions](2026-12-29-wick-0.8-motion-and-cpp-extensions.md) — 2026-12-29
 - [Wick 0.7 / Lantern 1.2: a better loop for building games](2026-12-29-studio-workflow.md) — 2026-12-29
 
 - [Wick 0.7 & Lantern 1.2: 3DS-Class Worlds, Agentic Studios, and Steam-Grade Publishing](2026-12-27-wick-0.7-agentic-3ds.md) — 27 December 2026
@@ -22,6 +23,7 @@ that history.
 
 | Date | Title |
 |---|---|
+| 2026-12-29 | [Wick 0.8 & Lantern 1.3/1.4: Genuine 3D Motion Core, 24-Bone GPU Skinning & Portable C++ WASM Extensions](2026-12-29-wick-0.8-motion-and-cpp-extensions.md) |
 | 2026-12-27 | [Wick 0.7 & Lantern 1.2: 3DS-Class Worlds, Agentic Studios, and Steam-Grade Publishing](2026-12-27-wick-0.7-agentic-3ds.md) |
 | 2026-10-17 | [Grounded sprites and frame telemetry in Lantern](2026-10-17-agentic-2d-primitives.md) |
 | 2026-10-06 | [Wick 0.3: bits you can build with](2026-10-06-release-0.3.md) |
