@@ -46,7 +46,83 @@
       pre.insertAdjacentElement('afterend', bar);
     });
   }
-  document.addEventListener('DOMContentLoaded', () => { apply(); injectStudioLinks(); }, { once: true });
+  function initHomeHeader() {
+    const header = document.querySelector('[data-home-header]');
+    if (!header) return;
+    const menuToggle = header.querySelector('[data-header-menu-toggle]');
+    const links = header.querySelector('#home-navigation');
+    const searchToggle = header.querySelector('[data-header-search-toggle]');
+    const searchPanel = header.querySelector('#home-search');
+    const searchInput = header.querySelector('#site-query');
+    const searchClear = header.querySelector('[data-header-search-clear]');
+    const searchClose = header.querySelector('[data-header-search-close]');
+    const desktop = window.matchMedia('(min-width: 1100px)');
+    if (!menuToggle || !links || !searchToggle || !searchPanel || !searchInput || !searchClear || !searchClose) return;
+    let menuOpen = false;
+    let searchOpen = false;
+    function syncMenu() {
+      menuToggle.hidden = desktop.matches;
+      menuToggle.setAttribute('aria-expanded', String(menuOpen && !desktop.matches));
+      links.hidden = !desktop.matches && !menuOpen;
+    }
+    function setMenu(open, restoreFocus = false) {
+      menuOpen = open;
+      syncMenu();
+      if (restoreFocus && !desktop.matches) menuToggle.focus();
+    }
+    function syncSearchClear() { searchClear.disabled = searchInput.value.length === 0; }
+    function setSearch(open, restoreFocus = false) {
+      searchOpen = open;
+      searchPanel.hidden = !open;
+      searchToggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        setMenu(false);
+        searchInput.focus();
+      } else {
+        searchInput.value = '';
+        if (restoreFocus) searchToggle.focus();
+      }
+      syncSearchClear();
+    }
+    searchToggle.hidden = false;
+    searchClear.hidden = false;
+    searchClose.hidden = false;
+    searchPanel.hidden = true;
+    syncMenu();
+    syncSearchClear();
+    menuToggle.addEventListener('click', () => {
+      if (searchOpen) setSearch(false);
+      setMenu(!menuOpen);
+    });
+    links.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    searchToggle.addEventListener('click', () => setSearch(!searchOpen, searchOpen));
+    searchClose.addEventListener('click', () => setSearch(false, true));
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      syncSearchClear();
+      searchInput.focus();
+    });
+    searchInput.addEventListener('input', syncSearchClear);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (searchOpen) {
+        event.preventDefault();
+        setSearch(false, true);
+      } else if (menuOpen) {
+        event.preventDefault();
+        setMenu(false, true);
+      }
+    });
+    desktop.addEventListener('change', () => {
+      const active = document.activeElement;
+      setMenu(false);
+      if (!desktop.matches && links.contains(active)) menuToggle.focus();
+      if (desktop.matches && active === menuToggle) links.querySelector('a')?.focus();
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => { apply(); injectStudioLinks(); initHomeHeader(); }, { once: true });
   document.addEventListener('change', event => {
     if (!event.target.matches('[data-wick-theme]')) return;
     preference = valid(event.target.value);

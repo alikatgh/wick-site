@@ -78,45 +78,44 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fo
 }
 
 /* ==========================================================================
-   FAMEMU ATELIER — Editorial Language & Engine Site (wick.aulenor.com)
-   Single-row 64px desktop header · Ceramic Light + Kyoto-Pine Dark · Vermilion
+   FAMEMU DESIGN LANGUAGE — wick.aulenor.com
+   Apple-native SF Pro & SF Mono · Single-row 60px desktop bar · Zero slop
    ========================================================================== */
 :root {
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --paper: #F4F0E6;
-  --surface: #FBF9F4;
-  --surface-alt: #EAE4D6;
-  --ink: #141C24;
-  --muted: #4D5A66;
-  --line: rgba(20, 28, 36, 0.14);
-  --line-strong: rgba(20, 28, 36, 0.28);
-  --accent: #C83E1B;
-  --accent-hover: #A63013;
-  --brass: #9A6714;
-  --link: #116E68;
-  --focus: #C83E1B;
-  --keyword: #B23A1C;
+  --paper: #F5F5F3;
+  --surface: #FFFFFF;
+  --surface-alt: #EAEAE6;
+  --ink: #111214;
+  --muted: #595C63;
+  --line: rgba(17, 18, 20, 0.12);
+  --line-strong: rgba(17, 18, 20, 0.24);
+  --accent: #D9381E;
+  --accent-hover: #B82B14;
+  --brass: #595C63;
+  --link: #111214;
+  --focus: #D9381E;
+  --keyword: #C03018;
   --string: #2D6A4F;
-  --ease: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root[data-theme="dark"] {
-  --paper: #0E1514;
-  --surface: #141F1D;
-  --surface-alt: #1B2A27;
-  --ink: #F4F0E6;
-  --muted: #A9B8B3;
-  --line: rgba(244, 240, 230, 0.14);
-  --line-strong: rgba(244, 240, 230, 0.28);
-  --accent: #E4532E;
-  --accent-hover: #C83E1B;
-  --brass: #E6B555;
-  --link: #4BD6C8;
-  --focus: #E6B555;
-  --keyword: #E6B555;
-  --string: #7FD8A8;
+  --paper: #101113;
+  --surface: #17181C;
+  --surface-alt: #1F2126;
+  --ink: #F5F5F3;
+  --muted: #989BA3;
+  --line: rgba(245, 245, 243, 0.13);
+  --line-strong: rgba(245, 245, 243, 0.25);
+  --accent: #D9381E;
+  --accent-hover: #B82B14;
+  --brass: #989BA3;
+  --link: #F5F5F3;
+  --focus: #D9381E;
+  --keyword: #FF785A;
+  --string: #9BD4AE;
 }
 
 body {
@@ -126,29 +125,27 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-html[lang="ja"] body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", var(--sans), sans-serif; }
+html[lang="ja"] body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--sans); }
 code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mono); }
 
-/* Single-Row 64px Desktop Header (collapses old 3-row 200px stack!) */
+/* Single-Row 60px Desktop Header */
 @media (min-width: 1100px) {
   .home-header {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: center;
-    column-gap: 22px;
+    column-gap: 20px;
     padding-block: 10px;
     border-bottom: 1px solid var(--line);
   }
-  .home-header .masthead {
-    display: contents;
-  }
+  .home-header .masthead { display: contents; }
   .home-header .brand {
     grid-column: 1;
     grid-row: 1;
     font-family: var(--sans);
-    font-weight: 800;
-    font-size: 24px;
-    letter-spacing: -0.055em;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.045em;
     gap: 8px;
   }
   .home-header .site-context { display: none; }
@@ -163,10 +160,10 @@ code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mon
   }
   .home-header .header-links a {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--muted);
     white-space: nowrap;
-    min-height: 40px;
+    min-height: 38px;
     padding-block: 4px;
     transition: color var(--ease);
   }
@@ -180,10 +177,6 @@ code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mon
     align-items: center;
     gap: 8px;
   }
-  /* Tuck utilities neatly next to search icon on the right */
-  .home-header {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-  }
   .home-header .header-utilities {
     grid-column: 4;
     grid-row: 1;
@@ -196,65 +189,59 @@ code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mon
   }
   .home-header .language-switch a {
     min-width: auto;
-    min-height: 36px;
+    min-height: 34px;
     padding: 0 6px;
     color: var(--muted);
   }
   .home-header .language-switch a[aria-current="page"] { color: var(--ink); }
   .home-header .appearance select {
-    min-height: 36px;
+    min-height: 34px;
     padding: 5px 8px;
-    border-radius: 8px;
+    border-radius: 5px;
     background: var(--surface);
   }
-  .home-header button { min-width: 38px; min-height: 38px; border-radius: 8px; }
+  .home-header button { min-width: 36px; min-height: 36px; border-radius: 5px; }
 }
 
 .version {
-  background: var(--surface-alt);
-  border-color: var(--line);
-  color: var(--brass);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: 3px;
   padding: 2px 6px;
 }
 
-/* Editorial Display Typography & Hero */
-.intro { padding-block: 52px 44px; gap: clamp(32px, 4.4vw, 64px); align-items: center; }
+/* Apple SF Pro Display Hierarchy & Hero */
+.intro { padding-block: 50px 44px; gap: clamp(32px, 4.4vw, 60px); align-items: center; }
 .eyebrow {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brass);
-  margin-bottom: 16px;
+  color: var(--muted);
+  margin-bottom: 14px;
 }
 h1, h2 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.03em;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.036em;
   color: var(--ink);
 }
-h1 {
-  font-size: clamp(38px, 4.8vw, 62px);
-  line-height: 1.04;
-  margin-bottom: 20px;
-}
-h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
-h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; }
+h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; margin-bottom: 18px; }
+h2 { font-size: clamp(25px, 2.8vw, 32px); line-height: 1.15; }
+h3 { font-family: var(--sans); font-weight: 650; letter-spacing: -0.02em; }
 
-/* ONE unmistakable Vermilion primary CTA + clean secondary links */
 .button {
   font-family: var(--sans);
   background: var(--accent);
   color: #FFFFFF;
   border: 1px solid var(--accent);
-  padding: 12px 20px;
-  min-height: 46px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 650;
+  padding: 11px 18px;
+  min-height: 44px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
   transition: background var(--ease), border-color var(--ease);
 }
 .button:hover {
@@ -263,60 +250,55 @@ h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; }
   color: #FFFFFF;
   text-decoration: none;
 }
-.start { gap: 18px; margin-top: 24px; }
+.start { gap: 18px; margin-top: 22px; }
 .start a:not(.button) {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
-  border-bottom: 1.5px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   padding-bottom: 2px;
 }
 .start a:not(.button):hover { color: var(--accent); border-bottom-color: var(--accent); }
-.intro .availability { color: var(--muted); font-size: 13px; margin-top: 16px; }
-.intro .availability a { color: var(--link); }
+.intro .availability { color: var(--muted); font-size: 12.5px; margin-top: 16px; }
+.intro .availability a { color: var(--ink); }
 
-/* Tactile 3DS Code Showcase Card */
+/* Clean Technical Code Card (Zero colored top stripe, zero heavy shadow) */
 .example {
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--accent);
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 0 20px 44px -22px rgba(14, 21, 20, 0.28);
+  box-shadow: none;
 }
 .example figcaption {
   background: var(--surface-alt);
   border-bottom: 1px solid var(--line);
-  padding: 11px 18px;
-  font-size: 11.5px;
-  font-weight: 600;
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
 }
-.example figcaption span:first-child { color: var(--ink); }
+.example figcaption span:first-child { color: var(--ink); font-weight: 600; }
 .example pre {
   background: var(--surface);
-  padding: 20px 20px;
+  padding: 18px 18px;
   font-size: 13px;
-  line-height: 1.75;
+  line-height: 1.72;
 }
 .example p {
   background: var(--surface-alt);
   border-top: 1px solid var(--line);
-  padding: 13px 18px;
-  font-size: 12.5px;
+  padding: 12px 16px;
+  font-size: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
 }
-.example p a:first-child {
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
+.example p a:first-child { font-weight: 650; color: var(--accent); text-decoration: none; }
 .example p a:first-child:hover { text-decoration: underline; }
 .wick-studio-launch {
-  border-radius: 6px;
+  border-radius: 5px;
   border-color: var(--accent);
   background: var(--accent);
   color: #FFFFFF;
@@ -324,38 +306,32 @@ h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; }
 }
 .wick-studio-launch:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
 
-/* Release Callout Strip */
+/* Exposed Release Notice Strip (zero colored left stripe) */
 .release {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 10px;
-  padding: 18px 22px;
+  border-radius: 6px;
+  padding: 16px 20px;
   margin-block: 8px 12px;
 }
 .release strong {
   font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--brass);
+  font-size: 11px;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.release > a {
-  font-weight: 650;
-  color: var(--accent);
-  text-decoration: none;
-}
+.release > a { font-weight: 600; color: var(--accent); text-decoration: none; }
 .release > a:hover { text-decoration: underline; }
 
-/* Feature & Reference Sections */
-.game-feature { padding-block: 52px; }
-.game-feature img { border-radius: 12px; border: 1px solid var(--line-strong); }
+.game-feature { padding-block: 48px; }
+.game-feature img { border-radius: 6px; border: 1px solid var(--line-strong); }
 .game-feature > div > a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent);
 }
 .reference-list dt a { color: var(--ink); text-decoration: none; }
@@ -365,8 +341,8 @@ h3 { font-family: var(--sans); font-weight: 700; letter-spacing: -0.02em; }
 .engine-strip {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 28px 30px;
+  border-radius: 6px;
+  padding: 26px 28px;
   margin-block: 16px 24px;
 }
 .engine-strip h2 a { color: var(--ink); text-decoration: none; }
