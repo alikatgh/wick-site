@@ -4,6 +4,14 @@ Complete release history for the **Wick** programming language and the **Lantern
 
 ---
 
+## Studio workflow update — 29 December 2026
+
+Famemu Play 2.0: CodeMirror editing, reviewable proposed changes, undo, and 120-frame preview checks. The CLI prepares an offline release plan without publishing or requiring a key. Browser development features do not establish native app distribution or public publishing availability.
+
+[Wick 0.7 / Lantern 1.2: a better loop for building games](blog/2026-12-29-studio-workflow.md)
+
+---
+
 ## Wick 0.7 / Lantern 1.2 — 27 December 2026
 
 **3DS-Class 3D, World-Class Audio, Agentic Studios & Steamworks Publishing**

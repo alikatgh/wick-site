@@ -1,82 +1,42 @@
 # Agentic-First Wick 0.7
 
-Wick 0.7 and Lantern 1.2 are built from the ground up so **human creators and autonomous coding agents (Claude Code, Codex, Gemini Ultra)** can co-build, audit, package, and ship 3DS-class 3D games and crisp retro titles across Web, iOS, macOS, and Android in minutes.
+Start with a small playable game, local verification, and a release plan. Coding agents need no publisher credentials. The creator reviews the game and decides when to publish.
 
-## Why Wick is ideal for AI coding agents
+## Before you start
 
-1. **Zero-ambiguity static types + explicit optionals (`T?`, `??`):** Compile-time diagnostics pinpoint exact lines and types before a single frame runs.
-2. **Deterministic 60 Hz frame boundary & headless verification:** Every game compiles into a single self-contained `LANTPKG1` (`.lant`) cartridge verified with CRC-32 and an automated 120-frame WASM headless playtest audit.
-3. **One clean engine surface (`lt.*`):** 3D articulated rigs, 2.5D/3D solid sliding physics, 1024×1024 soft shadows, hand-painted normal-mapped materials, and a 24-voice 48 kHz orchestral synth with hall reverb—all accessible through typed `lt.*` calls.
-4. **Native Agentic Studios on Web & macOS:** Open the 3-pane [Web Agentic Studio](https://play.famemu.aulenor.com/studio) or the native SwiftUI **Agentic Studio** inside the macOS Famemu app to drop in multi-file blueprints, copy a structured Agent Context Pack, apply JSON file patches in 1 click, capture Steam-ready screenshots & covers, and publish directly.
+Use Node.js 20 or newer in an empty directory. The runtime command checks the downloaded build against the hash pinned in the CLI. Stop if verification fails. Public uploads and new API keys are paused.
 
----
+Edit `my-quest/main.wick`, rerun the check, then inspect the plan’s listing, files, media hashes, cartridge hash, runtime hash, and digest. `plan` stays local and does not publish or use a key. Passing 120 simulated frames does not replace playing the game and reviewing its artwork.
 
 ## Machine-readable specs for your agent
 
-Point Claude Code, Codex, Cursor, or Gemini straight at these canonical specs:
-
-| Resource | URL | Purpose |
-|---|---|---|
-| **`llms.txt` Full API & Engine Spec** | [`https://play.famemu.aulenor.com/llms.txt`](https://play.famemu.aulenor.com/llms.txt) | Compact, complete `lt.*` 3D GPU, rig, physics, audio, and `.lant` packaging contract |
-| **Developer Portal & API Keys** | [`https://play.famemu.aulenor.com/developers`](https://play.famemu.aulenor.com/developers) | Mint `fmk_live_...` publisher tokens and publish with the Steamworks checklist |
-| **3-Pane Web Agentic Studio** | [`https://play.famemu.aulenor.com/studio`](https://play.famemu.aulenor.com/studio) | Multi-file `.wick` IDE, live 60 FPS WebGL2 preview, 120-frame audit, JSON Patch bridge |
-| **Famemu Docs Hub** | [`https://famemu.aulenor.com/docs/`](https://famemu.aulenor.com/docs/) | Architecture, Steamworks Cover Playbook, multi-engine guide (Ember 8/16/32 + Lantern 1.2) |
-
----
+- [Lantern CLI](https://play.famemu.aulenor.com/sdk/famemu.mjs)
+- [Studio](https://play.famemu.aulenor.com/studio)
+- [Developer Portal](https://play.famemu.aulenor.com/developers)
+- [Machine-readable engine spec](https://play.famemu.aulenor.com/llms.txt)
+- [Capabilities](https://play.famemu.aulenor.com/api/spec)
 
 ## Agentic CLI Loop (`famemu`)
 
-Install or run the zero-dependency Node CLI from [`alikatgh/lantern/tools/famemu-cli/famemu.mjs`](https://github.com/alikatgh/lantern/tree/main/tools/famemu-cli):
-
 ```bash
-# 1. Scaffold a 3DS-class multi-file Wick 0.7 project (includes CLAUDE.md + SKILL.md)
-famemu init my-quest --template 3ds-zelda
-cd my-quest
-
-# 2. Verify syntax, static types, and multi-file imports
-famemu check
-
-# 3. Build a CRC-32 verified LANTPKG1 cartridge (.lant)
-famemu build -o my-quest.lant
-
-# 4. Publish to play.famemu.aulenor.com with Steamworks cover + screenshots
-export FAMEMU_API_KEY="fmk_live_..."
-famemu publish my-quest.lant \
-  --title "My Quest" \
-  --cover ./cover.png \
-  --shot ./shot1.png \
-  --shot ./shot2.png \
-  --genre "3D Adventure" \
-  --tags "3DS,Wick 0.7,Action" \
-  --rating "Everyone" \
-  --version "1.0.0"
+mkdir -p tools/famemu-cli
+curl -fsS https://play.famemu.aulenor.com/sdk/famemu.mjs -o tools/famemu-cli/famemu.mjs
+node tools/famemu-cli/famemu.mjs runtime
+node tools/famemu-cli/famemu.mjs init my-quest --template 3ds-zelda
+node tools/famemu-cli/famemu.mjs check my-quest --json
+node tools/famemu-cli/famemu.mjs plan my-quest --json
 ```
 
----
+Stop for creator approval. A platform permission or a scoped API key grants technical access; neither authorizes a release. Only the creator’s trusted release environment injects `FAMEMU_API_KEY`. After review, it runs `publish my-quest --approve <reviewed-plan-digest>` through the same CLI, with exactly the same runtime and listing options as `plan`. Changed input invalidates approval. Never put a key in a command, chat, project file, agent context, or browser storage.
 
-## Structured JSON Patch Bridge (Studio ↔ Agent)
+## Review changes in Studio
 
-Both the [Web Agentic Studio](https://play.famemu.aulenor.com/studio) and the native **macOS Famemu Studio** accept structured JSON patches from any AI coding agent. Click **Copy Agent Context Pack** in Studio, paste it to your agent, and apply its returned JSON patch directly:
+Open [Studio](https://play.famemu.aulenor.com/studio), save a checkpoint and inspect the proposed changes before applying them. Play the result, capture a frame and export the cartridge. Reopen a checkpoint if the edit changed how the game feels.
 
-```json
-{
-  "files": {
-    "main.wick": "import \"world.wick\"\nimport \"combat.wick\"\n...",
-    "world.wick": "fn draw_world(t: num) { ... }",
-    "combat.wick": "fn swing_sword() { ... }"
-  }
-}
-```
+## When publishing resumes
 
-Applying the patch updates all files in the multi-file project tree, recompiles in under 50 ms, runs the 120-frame WASM headless audit, and renders live at 60 FPS.
+[Open the Developer Portal](https://play.famemu.aulenor.com/developers) and sign in through the existing [Aulenor SSO](https://auth.aulenor.com/) before key administration or browser publishing. Anonymous Studio workspaces cannot publish. Keys default to `publish`; grant `manage` or `analytics` only when needed and revoke unused keys. Key material appears once and belongs in the creator’s private secret manager, never an agent prompt. Optional [2FA and recovery codes](https://auth.aulenor.com/security?return_to=https%3A%2F%2Fplay.famemu.aulenor.com%2Fdevelopers) are managed by Aulenor.
 
----
+`POST /api/publish` requires a verified Aulenor session or a valid `publish`-scoped bearer. Browser session writes require the exact same-origin Origin; key administration requires verified SSO. Packages are limited to 4 MiB, images to 1500 KiB, and galleries to four screenshots. Inspect errors and confirm the returned store page, play link, and catalog entry after an authorized successful response; never assume publication from a local plan.
 
-## Steamworks Publishing Checklist (Enforced)
-
-Every published game on Famemu follows the Steamworks storefront quality bar:
-
-- **16:9 Painted Header Cover Capsule** (`--cover`, 1200×675 or 16:9 PNG/WebP) — required for all store listings.
-- **1 to 4 Gameplay Screenshots** (`--shot`, live 60 FPS captures — capture directly inside Studio with 1 click).
-- **Title, Short Pitch & Full Description**, **Genre**, **2+ Discovery Tags**, **Content Rating** (`Everyone`, `Everyone 10+`, `Teen`), and **Semantic Version**.
-- **Verified Cartridge Binary** (`.lant` with valid `LANTPKG1` header + CRC-32, or `.nes`/`.sfc`/`.e32`).
+Prepare a 16:9 cover, one to four gameplay screenshots, an accurate title, description, genre, tags, content rating, and version. CLI artwork options use `--cover ./cover.png --shot ./shot1.png,./shot2.png` (a comma-separated list, not repeated `--shot`). Include the same options in plan and publish.

@@ -1,5 +1,7 @@
 # Wick ブログ { #the-wick-blog }
 
+- [Wick 0.7 / Lantern 1.2：ゲーム制作の反復を、もっと確かに](2026-12-29-studio-workflow.md) — 2026-12-29
+
 - [Wick 0.7 ＆ Lantern 1.2：3DS クラスの世界、エージェント統合スタジオ、Steam 準拠の公開基盤](2026-12-27-wick-0.7-agentic-3ds.md) — 2026 年 12 月 27 日
 - [Lanternの接地スプライトとフレームテレメトリ](2026-10-17-agentic-2d-primitives.md) — 2026 年 10 月 17 日
 - [絵画調の2Dシーンで人物に合う縮尺とマウス入力を扱う](2026-10-16-nyurgun-playable-world.md) — 2026 年 10 月 16 日
