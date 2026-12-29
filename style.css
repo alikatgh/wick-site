@@ -87,35 +87,35 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fo
   --sans: var(--font-google);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --paper: #F5F5F3;
-  --surface: #FFFFFF;
-  --surface-alt: #EAEAE6;
+  --paper: #EFECE4;
+  --surface: #F7F5EF;
+  --surface-alt: #E6E2D7;
   --ink: #111214;
-  --muted: #595C63;
-  --line: rgba(17, 18, 20, 0.12);
-  --line-strong: rgba(17, 18, 20, 0.24);
-  --accent: #D9381E;
-  --accent-hover: #B82B14;
-  --brass: #595C63;
+  --muted: #52555C;
+  --line: rgba(17, 18, 20, 0.18);
+  --line-strong: #111214;
+  --accent: #E03A1B;
+  --accent-hover: #BD2D12;
+  --brass: #52555C;
   --link: #111214;
-  --focus: #D9381E;
+  --focus: #E03A1B;
   --keyword: #C03018;
   --string: #2D6A4F;
-  --ease: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: 130ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root[data-theme="dark"] {
   --paper: #101113;
-  --surface: #17181C;
-  --surface-alt: #1F2126;
+  --surface: #15171A;
+  --surface-alt: #1C1E23;
   --ink: #F5F5F3;
   --muted: #989BA3;
-  --line: rgba(245, 245, 243, 0.13);
-  --line-strong: rgba(245, 245, 243, 0.25);
-  --accent: #D9381E;
-  --accent-hover: #B82B14;
+  --line: rgba(245, 245, 243, 0.16);
+  --line-strong: rgba(245, 245, 243, 0.34);
+  --accent: #E03A1B;
+  --accent-hover: #BD2D12;
   --brass: #989BA3;
   --link: #F5F5F3;
-  --focus: #D9381E;
+  --focus: #E03A1B;
   --keyword: #FF785A;
   --string: #9BD4AE;
 }
@@ -138,7 +138,7 @@ code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mon
     align-items: center;
     column-gap: 20px;
     padding-block: 10px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-strong);
   }
   .home-header .masthead { display: contents; }
   .home-header .brand {
@@ -200,18 +200,18 @@ code, pre, kbd, .eyebrow, .version, .example figcaption { font-family: var(--mon
   .home-header .appearance select {
     min-height: 34px;
     padding: 5px 8px;
-    border-radius: 5px;
+    border-radius: 2px;
     background: var(--surface);
   }
-  .home-header button { min-width: 36px; min-height: 36px; border-radius: 5px; }
+  .home-header button { min-width: 36px; min-height: 36px; border-radius: 2px; }
 }
 
 .version {
   background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-weight: 600;
-  border-radius: 3px;
+  border-radius: 1px;
   padding: 2px 6px;
 }
 
@@ -242,7 +242,7 @@ h3 { font-family: var(--font-github); font-weight: 650; letter-spacing: -0.02em;
   border: 1px solid var(--accent);
   padding: 11px 18px;
   min-height: 44px;
-  border-radius: 5px;
+  border-radius: 2px;
   font-size: 13.5px;
   font-weight: 600;
   transition: background var(--ease), border-color var(--ease);
@@ -265,20 +265,22 @@ h3 { font-family: var(--font-github); font-weight: 650; letter-spacing: -0.02em;
 .intro .availability { color: var(--muted); font-size: 12.5px; margin-top: 16px; }
 .intro .availability a { color: var(--ink); }
 
-/* Clean Technical Code Card (Zero colored top stripe, zero heavy shadow) */
+/* Sharp Machined Code Plate */
 .example {
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--surface);
   box-shadow: none;
 }
 .example figcaption {
   background: var(--surface-alt);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
   padding: 10px 16px;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 .example figcaption span:first-child { color: var(--ink); font-weight: 600; }
@@ -309,11 +311,11 @@ h3 { font-family: var(--font-github); font-weight: 650; letter-spacing: -0.02em;
 }
 .wick-studio-launch:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
 
-/* Exposed Release Notice Strip (zero colored left stripe) */
+/* Sharp Machined Release Plate & Engine Strip */
 .release {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
   padding: 16px 20px;
   margin-block: 8px 12px;
 }
@@ -328,7 +330,7 @@ h3 { font-family: var(--font-github); font-weight: 650; letter-spacing: -0.02em;
 .release > a:hover { text-decoration: underline; }
 
 .game-feature { padding-block: 48px; }
-.game-feature img { border-radius: 6px; border: 1px solid var(--line-strong); }
+.game-feature img { border-radius: 0; border: 1px solid var(--line-strong); }
 .game-feature > div > a {
   display: inline-flex;
   align-items: center;
@@ -343,8 +345,8 @@ h3 { font-family: var(--font-github); font-weight: 650; letter-spacing: -0.02em;
 .learning article h3 a:hover { color: var(--accent); }
 .engine-strip {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
   padding: 26px 28px;
   margin-block: 16px 24px;
 }
